@@ -118,8 +118,17 @@ export default function ProductPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 pb-16">
             <div>
-              <div className={`aspect-square bg-gradient-to-br ${colors.bg} flex items-center justify-center sticky top-36`}>
-                <IconComponent className={`w-32 h-32 ${colors.icon}`} strokeWidth={0.8} />
+              <div className={`aspect-square ${product.images && product.images.length > 0 && product.images[0] ? 'bg-white dark:bg-muted/20' : `bg-gradient-to-br ${colors.bg}`} flex items-center justify-center sticky top-36 overflow-hidden`}>
+                {product.images && product.images.length > 0 && product.images[0] ? (
+                  <img
+                    src={product.images[0]}
+                    alt={product.name}
+                    className="w-full h-full object-contain p-6"
+                    data-testid="img-product-main"
+                  />
+                ) : (
+                  <IconComponent className={`w-32 h-32 ${colors.icon}`} strokeWidth={0.8} />
+                )}
               </div>
             </div>
 

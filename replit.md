@@ -59,6 +59,13 @@ shared/
 - Schema managed with Drizzle ORM
 - Push schema: `npm run db:push`
 - 30 seeded antique products across 9 categories
+- AI-generated product images stored in `client/public/images/products/`
+- Images referenced by path in product `images` array (e.g., `/images/products/slug.png`)
+- Seed data includes image paths; re-seed logic checks if images exist before skipping
+
+## Shared Modules
+
+- `client/src/lib/categories.ts` - Shared category icons, colors, and defaults used by ProductCard and product page
 
 ## Color Theme
 

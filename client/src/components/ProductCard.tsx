@@ -20,6 +20,7 @@ interface ProductCardProps {
 export default function ProductCard({ product, view = "grid" }: ProductCardProps) {
   const IconComponent = categoryIcons[product.category] || Palette;
   const colors = categoryColors[product.category] || defaultColors;
+  const hasImage = product.images && product.images.length > 0 && product.images[0];
 
   if (view === "list") {
     return (
@@ -28,8 +29,19 @@ export default function ProductCard({ product, view = "grid" }: ProductCardProps
         className="group flex gap-6 border-b border-border/50 py-6 first:pt-0 last:border-0"
         data-testid={`card-product-${product.id}`}
       >
-        <div className={`w-48 h-48 shrink-0 bg-gradient-to-br ${colors.bg} flex items-center justify-center`}>
-          <IconComponent className={`w-12 h-12 ${colors.icon}`} strokeWidth={1} />
+        <div className="w-48 h-48 shrink-0 bg-white dark:bg-muted/30 flex items-center justify-center overflow-hidden">
+          {hasImage ? (
+            <img
+              src={product.images[0]}
+              alt={product.name}
+              className="w-full h-full object-contain p-2"
+              loading="lazy"
+            />
+          ) : (
+            <div className={`w-full h-full bg-gradient-to-br ${colors.bg} flex items-center justify-center`}>
+              <IconComponent className={`w-12 h-12 ${colors.icon}`} strokeWidth={1} />
+            </div>
+          )}
         </div>
         <div className="flex-1 min-w-0 py-1">
           <p className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-2" data-testid={`text-category-${product.id}`}>
@@ -55,9 +67,20 @@ export default function ProductCard({ product, view = "grid" }: ProductCardProps
   return (
     <div className="group relative" data-testid={`card-product-${product.id}`}>
       <Link href={`/products/${product.slug}`} className="block">
-        <div className={`aspect-square bg-gradient-to-br ${colors.bg} flex items-center justify-center relative overflow-hidden`}>
-          <IconComponent className={`w-16 h-16 ${colors.icon} transition-transform duration-500 group-hover:scale-110`} strokeWidth={1} />
-          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 dark:group-hover:bg-white/5 transition-colors duration-300" />
+        <div className="aspect-square bg-white dark:bg-muted/20 flex items-center justify-center relative overflow-hidden">
+          {hasImage ? (
+            <img
+              src={product.images[0]}
+              alt={product.name}
+              className="w-full h-full object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+          ) : (
+            <div className={`w-full h-full bg-gradient-to-br ${colors.bg} flex items-center justify-center`}>
+              <IconComponent className={`w-16 h-16 ${colors.icon} transition-transform duration-500 group-hover:scale-110`} strokeWidth={1} />
+            </div>
+          )}
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/[0.02] dark:group-hover:bg-white/5 transition-colors duration-300" />
         </div>
         <div className="pt-3.5 pb-1">
           <p className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-1.5">
