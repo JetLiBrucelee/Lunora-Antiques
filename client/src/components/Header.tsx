@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Search, User, Heart, ShoppingBag, Phone, MapPin, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
 const navLinks = [
   { label: "All Antiques", href: "/collections/antiques" },
@@ -12,6 +12,49 @@ const navLinks = [
   { label: "Glass", href: "/collections/antiques?category=Glass" },
   { label: "Lighting", href: "/collections/antiques?category=Lighting" },
 ];
+
+function HeaderDropdown({ testId, icon, children, className, align = "right" }: {
+  testId: string;
+  icon: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+  align?: "left" | "right";
+}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const handler = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, [open]);
+
+  return (
+    <div ref={ref} className={`relative ${className || ""}`}>
+      <button
+        onClick={() => setOpen(!open)}
+        className="p-2 text-foreground/70 hover:text-foreground transition-colors"
+        data-testid={testId}
+      >
+        {icon}
+      </button>
+      {open && (
+        <div
+          className={`absolute top-full mt-2 bg-card border border-border shadow-lg z-50 ${
+            align === "right" ? "right-0" : "left-0"
+          }`}
+          onClick={() => setOpen(false)}
+          data-testid={`${testId}-dropdown`}
+        >
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -92,15 +135,62 @@ export default function Header() {
           </Link>
 
           <div className="flex items-center gap-1">
-            <button className="p-2 text-foreground/70 hover:text-foreground transition-colors" data-testid="button-account">
-              <User className="w-[18px] h-[18px]" />
-            </button>
-            <button className="p-2 text-foreground/70 hover:text-foreground transition-colors hidden sm:block" data-testid="button-wishlist">
-              <Heart className="w-[18px] h-[18px]" />
-            </button>
-            <button className="p-2 text-foreground/70 hover:text-foreground transition-colors relative" data-testid="button-cart">
-              <ShoppingBag className="w-[18px] h-[18px]" />
-            </button>
+            <HeaderDropdown
+              testId="button-account"
+              icon={<User className="w-[18px] h-[18px]" />}
+              align="right"
+            >
+              <div className="w-64 p-5" data-testid="dropdown-account">
+                <h3 className="font-serif text-base mb-4 text-foreground">My Account</h3>
+                <div className="space-y-2">
+                  <Link href="/contact" className="block w-full px-4 py-2.5 text-xs tracking-[0.15em] uppercase text-center bg-[#1e2a42] text-white hover:bg-[#2a3a56] transition-colors" data-testid="link-sign-in">
+                    Sign In
+                  </Link>
+                  <Link href="/contact" className="block w-full px-4 py-2.5 text-xs tracking-[0.15em] uppercase text-center border border-border text-foreground hover:bg-muted transition-colors" data-testid="link-register">
+                    Create Account
+                  </Link>
+                </div>
+                <div className="mt-4 pt-4 border-t border-border/50 space-y-2">
+                  <Link href="/collections/antiques" className="block text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-dropdown-orders">Order History</Link>
+                  <Link href="/shipping" className="block text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-dropdown-shipping">Shipping Info</Link>
+                </div>
+              </div>
+            </HeaderDropdown>
+            <HeaderDropdown
+              testId="button-wishlist"
+              icon={<Heart className="w-[18px] h-[18px]" />}
+              className="hidden sm:block"
+              align="right"
+            >
+              <div className="w-72 p-5" data-testid="dropdown-wishlist">
+                <h3 className="font-serif text-base mb-3 text-foreground">Wishlist</h3>
+                <div className="flex flex-col items-center py-6 text-center">
+                  <Heart className="w-10 h-10 text-muted-foreground/30 mb-3" />
+                  <p className="text-sm text-muted-foreground mb-1">Your wishlist is empty</p>
+                  <p className="text-xs text-muted-foreground/70 mb-4">Save pieces you love for later</p>
+                  <Link href="/collections/antiques" className="text-xs tracking-[0.15em] uppercase text-foreground underline underline-offset-4 hover:text-accent transition-colors" data-testid="link-wishlist-browse">
+                    Browse Collection
+                  </Link>
+                </div>
+              </div>
+            </HeaderDropdown>
+            <HeaderDropdown
+              testId="button-cart"
+              icon={<ShoppingBag className="w-[18px] h-[18px]" />}
+              align="right"
+            >
+              <div className="w-72 p-5" data-testid="dropdown-cart">
+                <h3 className="font-serif text-base mb-3 text-foreground">Shopping Bag</h3>
+                <div className="flex flex-col items-center py-6 text-center">
+                  <ShoppingBag className="w-10 h-10 text-muted-foreground/30 mb-3" />
+                  <p className="text-sm text-muted-foreground mb-1">Your bag is empty</p>
+                  <p className="text-xs text-muted-foreground/70 mb-4">Add extraordinary pieces to your collection</p>
+                  <Link href="/collections/antiques" className="text-xs tracking-[0.15em] uppercase text-foreground underline underline-offset-4 hover:text-accent transition-colors" data-testid="link-cart-browse">
+                    Continue Shopping
+                  </Link>
+                </div>
+              </div>
+            </HeaderDropdown>
           </div>
         </div>
 

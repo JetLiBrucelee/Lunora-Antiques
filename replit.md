@@ -91,8 +91,8 @@ shared/
 - PostgreSQL via DATABASE_URL
 - Schema managed with Drizzle ORM
 - Push schema: `npm run db:push`
-- 30 seeded antique products across 9 categories
-- AI-generated product images stored in `client/public/images/products/`
+- 1,152 total products across 9 categories (30 hand-crafted + 1,122 generated)
+- AI-generated product images for 30 featured products in `client/public/images/products/`
 - Featured highlight images in `client/public/images/featured/`
 - Images referenced by path in product `images` array (e.g., `/images/products/slug.png`)
 - Seed data includes image paths; re-seed logic checks if images exist before skipping

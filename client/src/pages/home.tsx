@@ -32,7 +32,7 @@ export default function HomePage() {
           <div className="relative max-w-[1400px] mx-auto px-4 sm:px-6 py-24 sm:py-32 lg:py-40">
             <div className="max-w-2xl">
               <p className="text-[11px] tracking-[0.35em] uppercase text-white/50 mb-4" data-testid="text-hero-label">
-                Established 2024
+                Established 2007
               </p>
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6 tracking-wide" data-testid="text-hero-title">
                 Extraordinary Antiques for Discerning Collectors

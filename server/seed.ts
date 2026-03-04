@@ -1,6 +1,7 @@
 import { db } from "./db";
 import { products } from "@shared/schema";
 import { count } from "drizzle-orm";
+import { generateProducts } from "./product-generator";
 
 const seedProducts = [
   {
@@ -575,16 +576,18 @@ const seedProducts = [
   },
 ];
 
+const TARGET_PRODUCT_COUNT = 1152;
+
 export async function seedDatabase() {
   const [existingCount] = await db.select({ count: count() }).from(products);
 
+  if (existingCount.count >= TARGET_PRODUCT_COUNT) {
+    console.log(`Database already has ${existingCount.count} products (target: ${TARGET_PRODUCT_COUNT}), skipping seed.`);
+    return;
+  }
+
   if (existingCount.count > 0) {
-    const firstProduct = await db.select().from(products).limit(1);
-    if (firstProduct[0]?.images && firstProduct[0].images.length > 0) {
-      console.log(`Database already has ${existingCount.count} products with images, skipping seed.`);
-      return;
-    }
-    console.log("Re-seeding database with updated product images...");
+    console.log(`Re-seeding database (${existingCount.count} products, need ${TARGET_PRODUCT_COUNT})...`);
     await db.delete(products);
   }
 
@@ -593,6 +596,17 @@ export async function seedDatabase() {
   for (const product of seedProducts) {
     await db.insert(products).values(product);
   }
+  console.log(`Seeded ${seedProducts.length} hand-crafted products.`);
 
-  console.log(`Successfully seeded ${seedProducts.length} products.`);
+  const generatedCount = TARGET_PRODUCT_COUNT - seedProducts.length;
+  const generatedProducts = generateProducts(generatedCount, seedProducts.length + 1);
+
+  const batchSize = 50;
+  for (let i = 0; i < generatedProducts.length; i += batchSize) {
+    const batch = generatedProducts.slice(i, i + batchSize);
+    await db.insert(products).values(batch);
+  }
+
+  console.log(`Generated ${generatedProducts.length} additional products.`);
+  console.log(`Total: ${TARGET_PRODUCT_COUNT} products seeded successfully.`);
 }

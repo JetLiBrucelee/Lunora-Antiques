@@ -10,7 +10,7 @@ function RareAntiquesSection() {
     <section className="bg-background border-t border-border/50">
       <div className="max-w-[1000px] mx-auto px-4 sm:px-6 py-12 text-center">
         <h2 className="font-serif text-lg sm:text-xl tracking-[0.15em] uppercase text-foreground mb-6" data-testid="text-rare-antiques-title">
-          Fine Art, Antiques & Jewels Since 2024
+          Fine Art, Antiques & Jewels Since 2007
         </h2>
         <div className="text-sm text-muted-foreground leading-relaxed space-y-4">
           <p>
