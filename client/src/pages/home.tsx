@@ -51,11 +51,11 @@ export default function HomePage() {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
-                  href="/collections/antiques?featured=true"
+                  href="/collections/antiques"
                   className="inline-flex items-center gap-2 px-8 py-3.5 border border-white/30 text-white text-xs tracking-[0.2em] uppercase hover:bg-white/10 transition-colors"
                   data-testid="link-hero-featured"
                 >
-                  Featured Pieces
+                  View All Pieces
                 </Link>
               </div>
             </div>
@@ -126,7 +126,7 @@ export default function HomePage() {
                   </h2>
                 </div>
                 <Link
-                  href="/collections/antiques?featured=true"
+                  href="/collections/antiques"
                   className="text-xs tracking-[0.2em] uppercase text-muted-foreground hover:text-foreground transition-colors hidden sm:flex items-center gap-1.5"
                   data-testid="link-view-all-featured"
                 >

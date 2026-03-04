@@ -92,10 +92,11 @@ shared/
 - Schema managed with Drizzle ORM
 - Push schema: `npm run db:push`
 - 1,152 total products across 9 categories (30 hand-crafted + 1,122 generated)
-- AI-generated product images for 30 featured products in `client/public/images/products/`
+- 30 hand-crafted products use local AI-generated images at `/images/products/slug.png`
+- 1,122 generated products use Unsplash images (~65 unique URLs per category, minimal repetition)
 - Featured highlight images in `client/public/images/featured/`
-- Images referenced by path in product `images` array (e.g., `/images/products/slug.png`)
-- Seed data includes image paths; re-seed logic checks if images exist before skipping
+- `server/product-generator.ts` contains `categoryImages` map with ~65 URLs per category using `u()` helper
+- Seed data includes image paths; re-seed logic checks count and empty images before skipping
 
 ## Color Theme
 
