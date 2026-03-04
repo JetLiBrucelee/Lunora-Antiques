@@ -34,16 +34,16 @@ export default function Header() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 flex items-center justify-between h-9 text-[10px] tracking-[0.2em] uppercase">
           <div className="hidden md:flex items-center gap-6">
             <a
-              href="tel:+15551234567"
+              href="tel:+12562731013"
               className="flex items-center gap-1.5 hover:text-white transition-colors"
               data-testid="link-phone"
             >
               <Phone className="w-3 h-3" />
-              (555) 123-4567
+              256 273-1013
             </a>
             <span className="flex items-center gap-1.5">
               <MapPin className="w-3 h-3" />
-              New York, NY
+              Freeport, NY
             </span>
           </div>
           <div className="mx-auto md:mx-0">
@@ -53,8 +53,11 @@ export default function Header() {
             <Link href="/collections/antiques" className="hover:text-white transition-colors" data-testid="link-topbar-shop">
               Shop
             </Link>
-            <Link href="/" className="hover:text-white transition-colors" data-testid="link-topbar-about">
+            <Link href="/about" className="hover:text-white transition-colors" data-testid="link-topbar-about">
               About
+            </Link>
+            <Link href="/contact" className="hover:text-white transition-colors" data-testid="link-topbar-contact">
+              Contact
             </Link>
           </div>
         </div>
@@ -155,6 +158,22 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/about"
+              className="block text-[11px] tracking-[0.2em] uppercase text-foreground/80 py-3 border-b border-border/30"
+              onClick={() => setMobileMenuOpen(false)}
+              data-testid="link-mobile-about"
+            >
+              About
+            </Link>
+            <Link
+              href="/contact"
+              className="block text-[11px] tracking-[0.2em] uppercase text-foreground/80 py-3"
+              onClick={() => setMobileMenuOpen(false)}
+              data-testid="link-mobile-contact"
+            >
+              Contact Us
+            </Link>
           </div>
         </div>
       )}

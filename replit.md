@@ -13,22 +13,31 @@ A luxury antiques e-commerce website inspired by M.S. Rau Antiques. Features a c
 
 ```
 client/src/
-  App.tsx              - Main app with routing
+  App.tsx              - Main app with routing (10 routes)
   components/
-    Header.tsx         - Site header with top bar, logo, nav
-    Footer.tsx         - Site footer with newsletter, links
-    ProductCard.tsx    - Product card (grid/list views)
+    Header.tsx         - Site header with top bar (phone, location), logo, nav, search
+    Footer.tsx         - Site footer with "Rare Antiques" description, shop/help/location/newsletter columns, back-to-top, social links
+    ProductCard.tsx    - Product card (grid/list views) with real images
     FilterSidebar.tsx  - Collection filter sidebar
+  lib/
+    categories.ts      - Shared category icons, colors, and defaults
   pages/
-    home.tsx           - Home page with hero, categories, featured
-    collection.tsx     - Collection page with filters, grid, pagination
-    product.tsx        - Product detail page
+    home.tsx           - Home page with hero, categories, featured highlight images, featured products, about, trust badges
+    collection.tsx     - Collection page with filters, grid/list, pagination
+    product.tsx        - Product detail page with image, specs, related
+    about.tsx          - Our Story / About page
+    faq.tsx            - FAQ page with accordion
+    shipping.tsx       - Shipping & Returns page
+    terms.tsx          - Terms & Conditions page
+    privacy.tsx        - Privacy Policy page
+    contact.tsx        - Contact Us page with form, address, map link
+    authenticity.tsx   - Authenticity Guarantee page
 
 server/
   index.ts             - Express server entry
   routes.ts            - API routes
   storage.ts           - Database storage layer (IStorage)
-  seed.ts              - Seed data (30 antique products)
+  seed.ts              - Seed data (30 antique products with images)
   db.ts                - Database connection
 
 shared/
@@ -41,10 +50,34 @@ shared/
 - Sort functionality (Featured, Price, A-Z, Newest)
 - Pagination (24/30/36 items per page)
 - Grid/List view toggle
-- Product detail pages with specifications
+- Product detail pages with specifications and related products
+- AI-generated product images for all 30 items
 - Search functionality
-- Mobile responsive design
+- Mobile responsive design with hamburger menu
 - URL-based filter state
+- "Rare Antiques & Fine Art" description section with Show More/Less toggle
+- Back-to-top button in footer
+- Content pages: About, FAQ, Shipping, Terms, Privacy, Contact, Authenticity
+
+## Contact Info
+
+- Phone: 256 273-1013
+- Email: eli@courtstawar.com
+- Address: 132-136 Sunrise Highway, Freeport, NY 11520
+- Hours: Monday — Saturday, 9:00AM — 5:15PM
+
+## Routes
+
+- `/` - Home page
+- `/collections/antiques` - Collection with filters
+- `/products/:slug` - Product detail
+- `/about` - About / Our Story
+- `/faq` - FAQ
+- `/shipping` - Shipping & Returns
+- `/terms` - Terms & Conditions
+- `/privacy` - Privacy Policy
+- `/contact` - Contact Us
+- `/authenticity` - Authenticity Guarantee
 
 ## API Endpoints
 
@@ -60,12 +93,9 @@ shared/
 - Push schema: `npm run db:push`
 - 30 seeded antique products across 9 categories
 - AI-generated product images stored in `client/public/images/products/`
+- Featured highlight images in `client/public/images/featured/`
 - Images referenced by path in product `images` array (e.g., `/images/products/slug.png`)
 - Seed data includes image paths; re-seed logic checks if images exist before skipping
-
-## Shared Modules
-
-- `client/src/lib/categories.ts` - Shared category icons, colors, and defaults used by ProductCard and product page
 
 ## Color Theme
 

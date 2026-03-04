@@ -7,6 +7,13 @@ import NotFound from "@/pages/not-found";
 import HomePage from "@/pages/home";
 import CollectionPage from "@/pages/collection";
 import ProductPage from "@/pages/product";
+import AboutPage from "@/pages/about";
+import FAQPage from "@/pages/faq";
+import ShippingPage from "@/pages/shipping";
+import TermsPage from "@/pages/terms";
+import PrivacyPage from "@/pages/privacy";
+import ContactPage from "@/pages/contact";
+import AuthenticityPage from "@/pages/authenticity";
 
 function Router() {
   return (
@@ -14,6 +21,13 @@ function Router() {
       <Route path="/" component={HomePage} />
       <Route path="/collections/antiques" component={CollectionPage} />
       <Route path="/products/:slug" component={ProductPage} />
+      <Route path="/about" component={AboutPage} />
+      <Route path="/faq" component={FAQPage} />
+      <Route path="/shipping" component={ShippingPage} />
+      <Route path="/terms" component={TermsPage} />
+      <Route path="/privacy" component={PrivacyPage} />
+      <Route path="/contact" component={ContactPage} />
+      <Route path="/authenticity" component={AuthenticityPage} />
       <Route component={NotFound} />
     </Switch>
   );

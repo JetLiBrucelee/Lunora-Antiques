@@ -88,6 +88,33 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="py-12 bg-muted/30">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Link href="/collections/antiques" className="group block relative overflow-hidden bg-white" data-testid="link-featured-highlight-1">
+                <div className="aspect-[4/3] flex items-center justify-center p-6">
+                  <img
+                    src="/images/featured/featured-1.png"
+                    alt="Featured Antique"
+                    className="max-w-full max-h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+              </Link>
+              <Link href="/collections/antiques" className="group block relative overflow-hidden bg-white" data-testid="link-featured-highlight-2">
+                <div className="aspect-[4/3] flex items-center justify-center p-6">
+                  <img
+                    src="/images/featured/featured-2.png"
+                    alt="Featured Antique"
+                    className="max-w-full max-h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {featuredProducts && featuredProducts.length > 0 && (
           <section className="py-20 bg-muted/30">
             <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
