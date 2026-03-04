@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "wouter";
 import { Heart, Share2, Shield, Truck, ArrowLeft, Palette } from "lucide-react";
@@ -30,6 +31,11 @@ export default function ProductPage() {
   });
 
   const relatedProducts = relatedData?.products?.filter(p => p.id !== product?.id).slice(0, 4) || [];
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [product?.id]);
 
   if (isLoading) {
     return (
@@ -78,6 +84,7 @@ export default function ProductPage() {
 
   const IconComponent = categoryIcons[product.category] || Palette;
   const colors = categoryColors[product.category] || defaultColors;
+  const hasImage = product.images && product.images.length > 0 && product.images[0] && !imgError;
 
   const details = [
     { label: "Item Number", value: product.itemNumber },
@@ -118,13 +125,14 @@ export default function ProductPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 pb-16">
             <div>
-              <div className={`aspect-square ${product.images && product.images.length > 0 && product.images[0] ? 'bg-white dark:bg-muted/20' : `bg-gradient-to-br ${colors.bg}`} flex items-center justify-center sticky top-36 overflow-hidden`}>
-                {product.images && product.images.length > 0 && product.images[0] ? (
+              <div className={`aspect-square ${hasImage ? 'bg-white dark:bg-muted/20' : `bg-gradient-to-br ${colors.bg}`} flex items-center justify-center sticky top-36 overflow-hidden`}>
+                {hasImage ? (
                   <img
                     src={product.images[0]}
                     alt={product.name}
                     className="w-full h-full object-contain p-6"
                     data-testid="img-product-main"
+                    onError={() => setImgError(true)}
                   />
                 ) : (
                   <IconComponent className={`w-32 h-32 ${colors.icon}`} strokeWidth={0.8} />

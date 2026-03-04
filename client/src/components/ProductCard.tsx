@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { Heart, Palette } from "lucide-react";
 import type { Product } from "@shared/schema";
@@ -20,7 +21,8 @@ interface ProductCardProps {
 export default function ProductCard({ product, view = "grid" }: ProductCardProps) {
   const IconComponent = categoryIcons[product.category] || Palette;
   const colors = categoryColors[product.category] || defaultColors;
-  const hasImage = product.images && product.images.length > 0 && product.images[0];
+  const [imgError, setImgError] = useState(false);
+  const hasImage = product.images && product.images.length > 0 && product.images[0] && !imgError;
 
   if (view === "list") {
     return (
@@ -36,6 +38,7 @@ export default function ProductCard({ product, view = "grid" }: ProductCardProps
               alt={product.name}
               className="w-full h-full object-contain p-2"
               loading="lazy"
+              onError={() => setImgError(true)}
             />
           ) : (
             <div className={`w-full h-full bg-gradient-to-br ${colors.bg} flex items-center justify-center`}>
@@ -74,6 +77,7 @@ export default function ProductCard({ product, view = "grid" }: ProductCardProps
               alt={product.name}
               className="w-full h-full object-contain p-3 transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
+              onError={() => setImgError(true)}
             />
           ) : (
             <div className={`w-full h-full bg-gradient-to-br ${colors.bg} flex items-center justify-center`}>

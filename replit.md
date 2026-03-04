@@ -93,10 +93,11 @@ shared/
 - Push schema: `npm run db:push`
 - 1,152 total products across 9 categories (30 hand-crafted + 1,122 generated)
 - 30 hand-crafted products use local AI-generated images at `/images/products/slug.png`
-- 1,122 generated products use Unsplash images (~65 unique URLs per category, minimal repetition)
+- 1,122 generated products use picsum.photos with deterministic seeds: `https://picsum.photos/seed/{slug}/600/600`
+- Each generated product has a unique image based on its slug (always loads, no broken images)
 - Featured highlight images in `client/public/images/featured/`
-- `server/product-generator.ts` contains `categoryImages` map with ~65 URLs per category using `u()` helper
-- Seed data includes image paths; re-seed logic checks count and empty images before skipping
+- ProductCard and product detail page have `onError` fallback to category gradient+icon
+- Seed data includes image paths; re-seed logic checks count, empty images, and stale Unsplash URLs
 
 ## Color Theme
 
