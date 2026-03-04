@@ -1,6 +1,6 @@
 import { db } from "./db";
 import { products } from "@shared/schema";
-import { count } from "drizzle-orm";
+import { count, sql } from "drizzle-orm";
 import { generateProducts } from "./product-generator";
 
 const seedProducts = [
@@ -582,8 +582,15 @@ export async function seedDatabase() {
   const [existingCount] = await db.select({ count: count() }).from(products);
 
   if (existingCount.count >= TARGET_PRODUCT_COUNT) {
-    console.log(`Database already has ${existingCount.count} products (target: ${TARGET_PRODUCT_COUNT}), skipping seed.`);
-    return;
+    const [emptyImageCount] = await db
+      .select({ count: count() })
+      .from(products)
+      .where(sql`${products.images} = '{}' OR ${products.images} IS NULL`);
+    if (emptyImageCount.count === 0) {
+      console.log(`Database already has ${existingCount.count} products with images, skipping seed.`);
+      return;
+    }
+    console.log(`Found ${emptyImageCount.count} products missing images, re-seeding...`);
   }
 
   if (existingCount.count > 0) {
