@@ -110,6 +110,20 @@ const categoryTemplates = {
 };
 
 
+const antiqueImages = [
+  "https://rauantiques.com/cdn/shop/files/31-1333_2_4ad534fa-19c7-4258-90b5-8587c4311778.png?v=1715329754&width=700",
+  "https://rauantiques.com/cdn/shop/files/31-6605_2_86765a7c-1135-4c30-928b-eeeb158bdade.png?v=1772352392&width=700",
+  "https://rauantiques.com/cdn/shop/files/31-5945_2.png?v=1738725491&width=700",
+  "https://rauantiques.com/cdn/shop/files/31-5437_2.png?v=1769783315&width=700",
+  "https://rauantiques.com/cdn/shop/files/31-8776_2_42b4dea7-69b1-4a51-89d5-074f7100e494.png?v=1754421886&width=700",
+  "https://rauantiques.com/cdn/shop/files/29-3001_2.png?v=1758655627&width=700",
+  "https://rauantiques.com/cdn/shop/files/29-9092_2.png?v=1715329180&width=700",
+  "https://rauantiques.com/cdn/shop/files/32-1275_2.png?v=1767187605&width=700",
+  "https://rauantiques.com/cdn/shop/files/32-1818_2_1178c42d-43aa-4df0-b428-1c02d548b421.png?v=1772370937&width=700",
+  "https://rauantiques.com/cdn/shop/files/29-1585_2_609c44fa-bbec-443f-8c7f-3ccd6ca749b2.png?v=1758655615&width=700",
+  "https://rauantiques.com/cdn/shop/files/31-3838_2_aa10773a-95f5-41f1-ab59-95d49831cace.png?v=1715329658&width=700",
+];
+
 function seededRandom(seed: number): () => number {
   let s = seed;
   return () => {
@@ -204,7 +218,7 @@ export function generateProducts(count: number, startingId: number = 31): Array<
       description,
       shortDescription,
       price,
-      images: [`https://picsum.photos/seed/${slug}/600/600`],
+      images: [antiqueImages[i % antiqueImages.length]],
       category,
       period,
       maker,

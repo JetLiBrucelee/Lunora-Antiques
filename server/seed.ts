@@ -589,13 +589,13 @@ export async function seedDatabase() {
     const [staleImageCount] = await db
       .select({ count: count() })
       .from(products)
-      .where(sql`${products.images}[1] LIKE '%images.unsplash.com%'`);
+      .where(sql`${products.images}[1] LIKE '%images.unsplash.com%' OR ${products.images}[1] LIKE '%picsum.photos%'`);
     if (emptyImageCount.count === 0 && staleImageCount.count === 0) {
       console.log(`Database already has ${existingCount.count} products with images, skipping seed.`);
       return;
     }
     if (staleImageCount.count > 0) {
-      console.log(`Found ${staleImageCount.count} products with stale Unsplash URLs, re-seeding...`);
+      console.log(`Found ${staleImageCount.count} products with stale placeholder URLs, re-seeding...`);
     }
     if (emptyImageCount.count > 0) {
       console.log(`Found ${emptyImageCount.count} products missing images, re-seeding...`);
