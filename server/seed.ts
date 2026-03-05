@@ -578,16 +578,26 @@ const seedProducts = [
 
 const TARGET_PRODUCT_COUNT = 1152;
 
+const IMAGE_POOL_VERSION = 3;
+
 export async function seedDatabase() {
   const [existingCount] = await db.select({ count: count() }).from(products);
 
   if (existingCount.count >= TARGET_PRODUCT_COUNT) {
     const duplicateCheck = await db.execute(sql`SELECT name, COUNT(*) as cnt FROM ${products} GROUP BY name HAVING COUNT(*) > 1 LIMIT 1`);
-    if (duplicateCheck.rows.length === 0) {
-      console.log(`Database already has ${existingCount.count} products with images, skipping seed.`);
+    const imagePoolCheck = await db.execute(sql`SELECT COUNT(DISTINCT images[1]) as unique_images FROM ${products}`);
+    const uniqueImageCount = Number(imagePoolCheck.rows[0]?.unique_images || 0);
+
+    if (duplicateCheck.rows.length === 0 && uniqueImageCount > 200) {
+      console.log(`Database already has ${existingCount.count} products with ${uniqueImageCount} unique images, skipping seed.`);
       return;
     }
-    console.log(`Found duplicate product names, re-seeding with unique products...`);
+    if (uniqueImageCount <= 200) {
+      console.log(`Image pool too small (${uniqueImageCount} unique images), re-seeding with expanded pool v${IMAGE_POOL_VERSION}...`);
+    }
+    if (duplicateCheck.rows.length > 0) {
+      console.log(`Found duplicate product names, re-seeding with unique products...`);
+    }
   }
 
   if (existingCount.count > 0) {

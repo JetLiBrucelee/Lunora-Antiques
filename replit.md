@@ -104,12 +104,13 @@ shared/
 - 30 hand-crafted seed products use local AI-generated images at `/images/products/slug.png`
 - 1,122 generated products use ~160 unique product templates across 9 categories (Clocks, Furniture, Jewelry, Silver, Glass, Decorative Arts, Porcelain & Ceramics, Lighting, Rugs & Textiles)
 - Every product has a unique name — no duplicates. Generator uses name variation patterns for products beyond the base templates
-- Images: 45 local product images + 11 rauantiques.com images distributed by category
+- Images: 259 unique images (45 local + 214 rauantiques.com URLs) distributed across 9 categories (25-33 per category)
+- Max image repeat: ~6x, avg ~4.4x (down from 42x max / 20x avg with the old 56-image pool)
 - Product generator in `server/product-generator.ts` uses seeded RNG for reproducible output
 - Default product sort: featured first, then by ID ascending (stable pagination)
 - Featured highlight images in `client/public/images/featured/`
 - ProductCard and product detail page have `onError` fallback to category gradient+icon
-- Seed re-seed detects duplicate product names and triggers automatic re-seed
+- Seed auto-detects stale image pools (<200 unique images) or duplicate names and triggers re-seed (IMAGE_POOL_VERSION in seed.ts)
 
 ## Color Theme
 
