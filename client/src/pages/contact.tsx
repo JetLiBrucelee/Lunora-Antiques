@@ -20,12 +20,7 @@ export default function ContactPage() {
       const res = await apiRequest("POST", "/api/contact", data);
       return res.json();
     },
-    onSuccess: (data) => {
-      if (data.mailtoFallback) {
-        const subject = encodeURIComponent(formData.subject);
-        const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`);
-        window.open(`mailto:eli@courtstawar.com?subject=${subject}&body=${body}`, '_blank');
-      }
+    onSuccess: () => {
       toast({
         title: "Message Sent",
         description: "Thank you for your inquiry. We will respond within 24 hours.",

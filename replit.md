@@ -91,8 +91,8 @@ shared/
 ## Email
 
 - Inquiries and contact messages sent to eli@courtstawar.com
-- Uses nodemailer with SMTP (configured via SMTP_USER and SMTP_PASS env vars)
-- Falls back to mailto: link if SMTP not configured
+- Uses Resend integration via `server/resend.ts` (`getUncachableResendClient()`)
+- Resend connector fetches API key + from_email dynamically from Replit connectors API
 - Zod validation on all form inputs; HTML escaped before email body injection
 
 ## Database

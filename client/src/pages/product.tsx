@@ -44,12 +44,7 @@ export default function ProductPage() {
       const res = await apiRequest("POST", "/api/inquire", data);
       return res.json();
     },
-    onSuccess: (data) => {
-      if (data.mailtoFallback) {
-        const subject = encodeURIComponent(`Inquiry: ${product?.name || ''} (${product?.itemNumber || ''})`);
-        const body = encodeURIComponent(`Name: ${inquiryForm.name}\nEmail: ${inquiryForm.email}\nPhone: ${inquiryForm.phone}\n\nProduct: ${product?.name}\nItem Number: ${product?.itemNumber}\n\nMessage:\n${inquiryForm.message}`);
-        window.open(`mailto:eli@courtstawar.com?subject=${subject}&body=${body}`, '_blank');
-      }
+    onSuccess: () => {
       toast({ title: "Inquiry Sent", description: "Thank you for your interest. We will respond within 24 hours." });
       setInquiryOpen(false);
       setInquiryForm({ name: "", email: "", phone: "", message: "" });

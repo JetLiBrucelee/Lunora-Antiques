@@ -1,8 +1,8 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import nodemailer from "nodemailer";
 import { z } from "zod";
 import { storage } from "./storage";
+import { getUncachableResendClient } from "./resend";
 
 function escapeHtml(str: string): string {
   return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -22,16 +22,6 @@ const contactSchema = z.object({
   email: z.string().email().max(200),
   subject: z.string().min(1).max(500),
   message: z.string().min(1).max(5000),
-});
-
-const transporter = nodemailer.createTransport({
-  host: "smtp.gmail.com",
-  port: 587,
-  secure: false,
-  auth: {
-    user: process.env.SMTP_USER || "",
-    pass: process.env.SMTP_PASS || "",
-  },
 });
 
 const CONTACT_EMAIL = "eli@courtstawar.com";
@@ -128,23 +118,19 @@ export async function registerRoutes(
         <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
       `;
 
-      const smtpConfigured = process.env.SMTP_USER && process.env.SMTP_PASS;
+      const { client, fromEmail } = await getUncachableResendClient();
+      await client.emails.send({
+        from: fromEmail || "Lunora Global Antiques <onboarding@resend.dev>",
+        to: CONTACT_EMAIL,
+        replyTo: email,
+        subject,
+        html: htmlBody,
+      });
 
-      if (smtpConfigured) {
-        await transporter.sendMail({
-          from: `"Lunora Global Antiques" <${process.env.SMTP_USER}>`,
-          to: CONTACT_EMAIL,
-          replyTo: email,
-          subject,
-          html: htmlBody,
-        });
-      }
-
-      console.log(`Inquiry received: ${subject} from ${name} <${email}>`);
+      console.log(`Inquiry sent via Resend: ${subject} from ${name} <${email}>`);
       res.json({
         success: true,
         message: "Your inquiry has been sent successfully.",
-        mailtoFallback: !smtpConfigured,
       });
     } catch (error) {
       console.error("Error sending inquiry:", error);
@@ -169,23 +155,19 @@ export async function registerRoutes(
         <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
       `;
 
-      const smtpConfigured = process.env.SMTP_USER && process.env.SMTP_PASS;
+      const { client, fromEmail } = await getUncachableResendClient();
+      await client.emails.send({
+        from: fromEmail || "Lunora Global Antiques <onboarding@resend.dev>",
+        to: CONTACT_EMAIL,
+        replyTo: email,
+        subject: `Contact: ${subject}`,
+        html: htmlBody,
+      });
 
-      if (smtpConfigured) {
-        await transporter.sendMail({
-          from: `"Lunora Global Antiques" <${process.env.SMTP_USER}>`,
-          to: CONTACT_EMAIL,
-          replyTo: email,
-          subject: `Contact: ${subject}`,
-          html: htmlBody,
-        });
-      }
-
-      console.log(`Contact message received: ${subject} from ${name} <${email}>`);
+      console.log(`Contact message sent via Resend: ${subject} from ${name} <${email}>`);
       res.json({
         success: true,
         message: "Your message has been sent successfully.",
-        mailtoFallback: !smtpConfigured,
       });
     } catch (error) {
       console.error("Error sending contact message:", error);
