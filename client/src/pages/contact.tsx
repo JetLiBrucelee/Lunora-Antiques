@@ -3,6 +3,8 @@ import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+import { useMutation } from "@tanstack/react-query";
 
 export default function ContactPage() {
   const { toast } = useToast();
@@ -13,13 +15,35 @@ export default function ContactPage() {
     message: "",
   });
 
+  const contactMutation = useMutation({
+    mutationFn: async (data: typeof formData) => {
+      const res = await apiRequest("POST", "/api/contact", data);
+      return res.json();
+    },
+    onSuccess: (data) => {
+      if (data.mailtoFallback) {
+        const subject = encodeURIComponent(formData.subject);
+        const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`);
+        window.open(`mailto:eli@courtstawar.com?subject=${subject}&body=${body}`, '_blank');
+      }
+      toast({
+        title: "Message Sent",
+        description: "Thank you for your inquiry. We will respond within 24 hours.",
+      });
+      setFormData({ name: "", email: "", subject: "", message: "" });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please email us directly at eli@courtstawar.com",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Message Sent",
-      description: "Thank you for your inquiry. We will respond within 24 hours.",
-    });
-    setFormData({ name: "", email: "", subject: "", message: "" });
+    contactMutation.mutate(formData);
   };
 
   return (
@@ -170,10 +194,11 @@ export default function ContactPage() {
                   </div>
                   <button
                     type="submit"
-                    className="px-8 py-3.5 bg-[#1e2a42] text-white text-xs tracking-[0.2em] uppercase font-medium hover:bg-[#2a3a56] transition-colors"
+                    disabled={contactMutation.isPending}
+                    className="px-8 py-3.5 bg-[#1e2a42] text-white text-xs tracking-[0.2em] uppercase font-medium hover:bg-[#2a3a56] transition-colors disabled:opacity-50"
                     data-testid="button-contact-submit"
                   >
-                    Send Message
+                    {contactMutation.isPending ? "Sending..." : "Send Message"}
                   </button>
                 </form>
               </div>

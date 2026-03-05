@@ -85,18 +85,28 @@ shared/
 - `GET /api/products/:slug` - Get single product by slug
 - `GET /api/filters` - Get available filter options
 - `GET /api/featured` - Get featured products
+- `POST /api/inquire` - Send product inquiry email (name, email, phone, message, productName, productItemNumber)
+- `POST /api/contact` - Send contact form message (name, email, subject, message)
+
+## Email
+
+- Inquiries and contact messages sent to eli@courtstawar.com
+- Uses nodemailer with SMTP (configured via SMTP_USER and SMTP_PASS env vars)
+- Falls back to mailto: link if SMTP not configured
+- Zod validation on all form inputs; HTML escaped before email body injection
 
 ## Database
 
 - PostgreSQL via DATABASE_URL
 - Schema managed with Drizzle ORM
 - Push schema: `npm run db:push`
-- 1,152 total products across 9 categories (30 hand-crafted + 1,122 generated)
+- 1,152 total products across categories (30 hand-crafted + 1,122 generated from 11 real M.S. Rau antiques)
 - 30 hand-crafted products use local AI-generated images at `/images/products/slug.png`
-- 1,122 generated products use 11 real antique photographs from rauantiques.com, cycled via `i % 11`
+- 1,122 generated products use 11 real antique items from rauantiques.com with correct names, descriptions, prices, and images
+- Real antiques: Holtzapffel Lathe, Yates Gold Cup, Jennens Bracket Clock, Gorham Flatware, Samurai Armor, Russian Malachite Plinths, Arburo Orchestrion, Tiffany City in the Sky Window, Rundell Wine Coolers, Federal Dining Suite, Minghetti Majolica Busts
 - Featured highlight images in `client/public/images/featured/`
 - ProductCard and product detail page have `onError` fallback to category gradient+icon
-- Seed data includes image paths; re-seed logic checks count, empty images, and stale Unsplash/picsum URLs
+- Seed re-seed detects: empty images, stale Unsplash/picsum URLs, and name/image mismatches
 
 ## Color Theme
 

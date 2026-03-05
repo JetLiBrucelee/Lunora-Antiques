@@ -1,13 +1,16 @@
 import { useState, useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { Link, useParams } from "wouter";
-import { Heart, Share2, Shield, Truck, ArrowLeft, Palette } from "lucide-react";
+import { Heart, Share2, Shield, Truck, ArrowLeft, Palette, X } from "lucide-react";
 import type { Product } from "@shared/schema";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { categoryIcons, categoryColors, defaultColors } from "@/lib/categories";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 function formatPrice(price: number): string {
   return new Intl.NumberFormat('en-US', {
@@ -32,6 +35,29 @@ export default function ProductPage() {
 
   const relatedProducts = relatedData?.products?.filter(p => p.id !== product?.id).slice(0, 4) || [];
   const [imgError, setImgError] = useState(false);
+  const [inquiryOpen, setInquiryOpen] = useState(false);
+  const [inquiryForm, setInquiryForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const { toast } = useToast();
+
+  const inquiryMutation = useMutation({
+    mutationFn: async (data: { name: string; email: string; phone: string; message: string; productName: string; productItemNumber: string | null }) => {
+      const res = await apiRequest("POST", "/api/inquire", data);
+      return res.json();
+    },
+    onSuccess: (data) => {
+      if (data.mailtoFallback) {
+        const subject = encodeURIComponent(`Inquiry: ${product?.name || ''} (${product?.itemNumber || ''})`);
+        const body = encodeURIComponent(`Name: ${inquiryForm.name}\nEmail: ${inquiryForm.email}\nPhone: ${inquiryForm.phone}\n\nProduct: ${product?.name}\nItem Number: ${product?.itemNumber}\n\nMessage:\n${inquiryForm.message}`);
+        window.open(`mailto:eli@courtstawar.com?subject=${subject}&body=${body}`, '_blank');
+      }
+      toast({ title: "Inquiry Sent", description: "Thank you for your interest. We will respond within 24 hours." });
+      setInquiryOpen(false);
+      setInquiryForm({ name: "", email: "", phone: "", message: "" });
+    },
+    onError: () => {
+      toast({ title: "Error", description: "Failed to send inquiry. Please email us directly at eli@courtstawar.com", variant: "destructive" });
+    },
+  });
 
   useEffect(() => {
     setImgError(false);
@@ -159,6 +185,7 @@ export default function ProductPage() {
 
               <div className="flex gap-3 mb-8">
                 <button
+                  onClick={() => setInquiryOpen(true)}
                   className="flex-1 py-3.5 bg-[#1e2a42] text-white text-xs tracking-[0.2em] uppercase font-medium hover:bg-[#2a3a56] transition-colors"
                   data-testid="button-inquire"
                 >
@@ -236,6 +263,82 @@ export default function ProductPage() {
       </main>
 
       <Footer />
+
+      <Dialog open={inquiryOpen} onOpenChange={setInquiryOpen}>
+        <DialogContent className="sm:max-w-[500px]">
+          <DialogHeader>
+            <DialogTitle className="font-serif text-xl tracking-wide">Inquire About This Piece</DialogTitle>
+          </DialogHeader>
+          <div className="text-sm text-muted-foreground mb-4">
+            <p className="font-medium text-foreground">{product.name}</p>
+            <p>Item No. {product.itemNumber} &mdash; {formatPrice(product.price)}</p>
+          </div>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              inquiryMutation.mutate({
+                ...inquiryForm,
+                productName: product.name,
+                productItemNumber: product.itemNumber,
+              });
+            }}
+            className="space-y-4"
+          >
+            <div>
+              <label className="block text-xs tracking-[0.15em] uppercase text-foreground mb-1.5">Name *</label>
+              <input
+                type="text"
+                required
+                value={inquiryForm.name}
+                onChange={(e) => setInquiryForm({ ...inquiryForm, name: e.target.value })}
+                className="w-full px-3 py-2.5 border border-border bg-transparent text-foreground text-sm focus:outline-none focus:border-foreground/30 transition-colors"
+                data-testid="input-inquiry-name"
+              />
+            </div>
+            <div>
+              <label className="block text-xs tracking-[0.15em] uppercase text-foreground mb-1.5">Email *</label>
+              <input
+                type="email"
+                required
+                value={inquiryForm.email}
+                onChange={(e) => setInquiryForm({ ...inquiryForm, email: e.target.value })}
+                className="w-full px-3 py-2.5 border border-border bg-transparent text-foreground text-sm focus:outline-none focus:border-foreground/30 transition-colors"
+                data-testid="input-inquiry-email"
+              />
+            </div>
+            <div>
+              <label className="block text-xs tracking-[0.15em] uppercase text-foreground mb-1.5">Phone</label>
+              <input
+                type="tel"
+                value={inquiryForm.phone}
+                onChange={(e) => setInquiryForm({ ...inquiryForm, phone: e.target.value })}
+                className="w-full px-3 py-2.5 border border-border bg-transparent text-foreground text-sm focus:outline-none focus:border-foreground/30 transition-colors"
+                data-testid="input-inquiry-phone"
+              />
+            </div>
+            <div>
+              <label className="block text-xs tracking-[0.15em] uppercase text-foreground mb-1.5">Message *</label>
+              <textarea
+                required
+                rows={4}
+                value={inquiryForm.message}
+                onChange={(e) => setInquiryForm({ ...inquiryForm, message: e.target.value })}
+                className="w-full px-3 py-2.5 border border-border bg-transparent text-foreground text-sm focus:outline-none focus:border-foreground/30 transition-colors resize-none"
+                placeholder={`I am interested in the ${product.name}. Please provide additional details.`}
+                data-testid="input-inquiry-message"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={inquiryMutation.isPending}
+              className="w-full py-3.5 bg-[#1e2a42] text-white text-xs tracking-[0.2em] uppercase font-medium hover:bg-[#2a3a56] transition-colors disabled:opacity-50"
+              data-testid="button-inquiry-submit"
+            >
+              {inquiryMutation.isPending ? "Sending..." : "Send Inquiry"}
+            </button>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

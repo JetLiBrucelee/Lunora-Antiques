@@ -590,9 +590,16 @@ export async function seedDatabase() {
       .select({ count: count() })
       .from(products)
       .where(sql`${products.images}[1] LIKE '%images.unsplash.com%' OR ${products.images}[1] LIKE '%picsum.photos%'`);
-    if (emptyImageCount.count === 0 && staleImageCount.count === 0) {
+    const [mismatchCount] = await db
+      .select({ count: count() })
+      .from(products)
+      .where(sql`${products.images}[1] LIKE '%rauantiques.com%' AND ${products.name} NOT LIKE '%Holtzapffel%' AND ${products.name} NOT LIKE '%Yates Gold Cup%' AND ${products.name} NOT LIKE '%Jennens%' AND ${products.name} NOT LIKE '%Gorham%' AND ${products.name} NOT LIKE '%Samurai%' AND ${products.name} NOT LIKE '%Malachite%' AND ${products.name} NOT LIKE '%Orchestrion%' AND ${products.name} NOT LIKE '%Tiffany Studios City%' AND ${products.name} NOT LIKE '%Rundell%' AND ${products.name} NOT LIKE '%Federal Style Dining%' AND ${products.name} NOT LIKE '%Isabella%'`);
+    if (emptyImageCount.count === 0 && staleImageCount.count === 0 && mismatchCount.count === 0) {
       console.log(`Database already has ${existingCount.count} products with images, skipping seed.`);
       return;
+    }
+    if (mismatchCount.count > 0) {
+      console.log(`Found ${mismatchCount.count} products with mismatched names/images, re-seeding...`);
     }
     if (staleImageCount.count > 0) {
       console.log(`Found ${staleImageCount.count} products with stale placeholder URLs, re-seeding...`);
