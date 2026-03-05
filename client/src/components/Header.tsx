@@ -1,7 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { Search, User, Heart, ShoppingBag, Phone, MapPin, Menu, X } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
-import logoImg from "@assets/Screenshot_2026-03-05_at_2.05.39_PM_1772737546380.png";
 
 const navLinks = [
   { label: "All Antiques", href: "/collections/antiques" },
@@ -126,12 +125,13 @@ export default function Header() {
             </button>
           </div>
 
-          <Link href="/" className="absolute left-1/2 -translate-x-1/2 select-none" data-testid="link-logo">
-            <img
-              src={logoImg}
-              alt="Courtstawar Global Antiques"
-              className="h-[52px] sm:h-[60px] w-auto object-contain"
-            />
+          <Link href="/" className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center select-none" data-testid="link-logo">
+            <span className="font-serif text-[20px] sm:text-[26px] tracking-[0.12em] text-foreground leading-none" style={{ fontWeight: 600 }}>
+              COURTSTAWAR
+            </span>
+            <span className="text-[7px] sm:text-[8.5px] tracking-[0.35em] text-muted-foreground/70 uppercase mt-[3px] leading-none" style={{ fontWeight: 400 }}>
+              Global Antiques
+            </span>
           </Link>
 
           <div className="flex items-center gap-1">

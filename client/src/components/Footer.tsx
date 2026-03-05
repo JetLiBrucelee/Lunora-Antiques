@@ -188,10 +188,10 @@ export default function Footer() {
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="flex flex-col items-center sm:items-start">
               <Link href="/" className="flex flex-col items-center sm:items-start select-none mb-2" data-testid="link-footer-logo">
-                <span className="font-serif text-[20px] tracking-[0.18em] text-white" style={{ fontWeight: 500 }}>
+                <span className="font-serif text-[18px] tracking-[0.12em] text-white leading-none" style={{ fontWeight: 600 }}>
                   COURTSTAWAR
                 </span>
-                <span className="text-[8px] tracking-[0.4em] text-white/50 uppercase -mt-0.5">
+                <span className="text-[7px] tracking-[0.3em] text-white/45 uppercase mt-[3px] leading-none">
                   Fine Art &middot; Antiques &middot; Jewels
                 </span>
               </Link>
