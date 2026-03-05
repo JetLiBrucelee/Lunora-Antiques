@@ -14,7 +14,7 @@ function RareAntiquesSection() {
         </h2>
         <div className="text-sm text-muted-foreground leading-relaxed space-y-4">
           <p>
-            Looking to buy antiques online or want to visit our gallery in Freeport? Lunora Global Antiques offers a wide selection of rare antiques for sale, including{" "}
+            Looking to buy antiques online or want to visit our gallery in Freeport? Courtstawar Global Antiques offers a wide selection of rare antiques for sale, including{" "}
             <Link href="/collections/antiques?category=Silver" className="text-accent hover:underline">antique silver</Link>, glassware, porcelain,{" "}
             <Link href="/collections/antiques?category=Clocks" className="text-accent hover:underline">clocks</Link>,
             objets d'art, rare numismatics,{" "}
@@ -40,7 +40,7 @@ function RareAntiquesSection() {
               </p>
               <p>
                 If you are an antique lover, we are confident you will find something unique to add to your collection. Whether you're searching for art glass, wood furniture, metal figurines, or ceramic sculptures,
-                Lunora Global Antiques' online antique store and Freeport gallery offers important antiques ranging from ancient history to the 19th century. Our entire collection includes diverse art and collectibles,
+                Courtstawar Global Antiques' online antique store and Freeport gallery offers important antiques ranging from ancient history to the 19th century. Our entire collection includes diverse art and collectibles,
                 catering to all antique enthusiasts. Find your treasure now! Get started today and browse all of the fine antique pieces and other available antiques online in our online shop or come visit us in Freeport.
               </p>
             </>
@@ -143,7 +143,7 @@ export default function Footer() {
 
             <div className="lg:col-span-2">
               <h4 className="text-[11px] tracking-[0.25em] uppercase text-white mb-5 font-medium" data-testid="text-footer-newsletter">
-                Get The Latest From Lunora
+                Get The Latest From Courtstawar
               </h4>
               <form className="flex gap-0 mb-6" onSubmit={(e) => e.preventDefault()}>
                 <input
@@ -189,7 +189,7 @@ export default function Footer() {
             <div className="flex flex-col items-center sm:items-start">
               <Link href="/" className="flex flex-col items-center sm:items-start select-none mb-2" data-testid="link-footer-logo">
                 <span className="font-serif text-[20px] tracking-[0.18em] text-white" style={{ fontWeight: 500 }}>
-                  LUNORA
+                  COURTSTAWAR
                 </span>
                 <span className="text-[8px] tracking-[0.4em] text-white/50 uppercase -mt-0.5">
                   Fine Art &middot; Antiques &middot; Jewels
@@ -197,7 +197,7 @@ export default function Footer() {
               </Link>
             </div>
             <div className="flex items-center gap-2 text-xs text-white/40">
-              <span>&copy; {new Date().getFullYear()} Lunora Global Antiques</span>
+              <span>&copy; {new Date().getFullYear()} Courtstawar Global Antiques</span>
               <span>|</span>
               <Link href="/privacy" className="hover:text-white/60 transition-colors" data-testid="link-footer-privacy">Privacy</Link>
               <span>|</span>

@@ -152,7 +152,7 @@ export default function HomePage() {
                 </h2>
                 <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
                   <p>
-                    Lunora Global Antiques brings together the finest antiques, fine art, and luxury collectibles 
+                    Courtstawar Global Antiques brings together the finest antiques, fine art, and luxury collectibles 
                     from around the world. Our curators travel to the most prestigious estates, auctions, and 
                     private collections to source exceptional pieces spanning centuries of craftsmanship.
                   </p>

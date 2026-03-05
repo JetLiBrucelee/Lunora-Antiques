@@ -21,7 +21,7 @@ export default function AuthenticityPage() {
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
             <div className="space-y-6 text-sm text-muted-foreground leading-relaxed">
               <p data-testid="text-authenticity-intro">
-                At Lunora Global Antiques, authenticity is the cornerstone of everything we do. Every item in our
+                At Courtstawar Global Antiques, authenticity is the cornerstone of everything we do. Every item in our
                 collection comes with our comprehensive authenticity guarantee, giving you complete confidence in
                 your purchase.
               </p>

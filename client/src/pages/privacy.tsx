@@ -19,7 +19,7 @@ export default function PrivacyPage() {
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
             <div className="space-y-8 text-sm text-muted-foreground leading-relaxed">
               <p>
-                Lunora Global Antiques is committed to protecting your privacy. This Privacy Policy explains how we
+                Courtstawar Global Antiques is committed to protecting your privacy. This Privacy Policy explains how we
                 collect, use, and safeguard your personal information when you visit our website or make a purchase.
               </p>
 

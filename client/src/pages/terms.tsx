@@ -23,7 +23,7 @@ export default function TermsPage() {
                   1. General Terms
                 </h2>
                 <p>
-                  These Terms and Conditions govern your use of the Lunora Global Antiques website and any purchases
+                  These Terms and Conditions govern your use of the Courtstawar Global Antiques website and any purchases
                   made through our platform. By accessing this website or placing an order, you agree to be bound by
                   these terms. If you do not agree with any part of these terms, please do not use our website.
                 </p>
@@ -79,7 +79,7 @@ export default function TermsPage() {
                   6. Authenticity Guarantee
                 </h2>
                 <p>
-                  All items sold by Lunora Global Antiques come with our comprehensive authenticity guarantee. If an
+                  All items sold by Courtstawar Global Antiques come with our comprehensive authenticity guarantee. If an
                   item is found to be materially different from its description, we will accept its return for a full
                   refund, including any shipping costs incurred. Please see our{" "}
                   <a href="/authenticity" className="text-foreground underline">Authenticity Guarantee</a> page for
@@ -93,7 +93,7 @@ export default function TermsPage() {
                 </h2>
                 <p>
                   All content on this website, including text, images, logos, and design elements, is the property of
-                  Lunora Global Antiques and is protected by copyright and intellectual property laws. You may not
+                  Courtstawar Global Antiques and is protected by copyright and intellectual property laws. You may not
                   reproduce, distribute, or use any content from this website without our prior written consent.
                 </p>
               </div>
@@ -103,7 +103,7 @@ export default function TermsPage() {
                   8. Limitation of Liability
                 </h2>
                 <p>
-                  Lunora Global Antiques shall not be liable for any indirect, incidental, special, or consequential
+                  Courtstawar Global Antiques shall not be liable for any indirect, incidental, special, or consequential
                   damages arising from the use of our website or the purchase of any item. Our total liability for any
                   claim related to a purchase shall not exceed the purchase price of the item in question.
                 </p>

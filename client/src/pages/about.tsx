@@ -20,7 +20,7 @@ export default function AboutPage() {
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
             <div className="space-y-6 text-sm text-muted-foreground leading-relaxed">
               <p data-testid="text-about-intro">
-                Lunora Global Antiques was founded with a singular vision: to connect discerning collectors with the
+                Courtstawar Global Antiques was founded with a singular vision: to connect discerning collectors with the
                 finest antiques, fine art, and luxury collectibles from around the world. Our passion for exceptional
                 craftsmanship and historical significance drives every acquisition we make.
               </p>

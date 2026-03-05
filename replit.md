@@ -1,4 +1,4 @@
-# Lunora Global Antiques
+# Courtstawar Global Antiques
 
 A luxury antiques e-commerce website inspired by M.S. Rau Antiques. Features a curated collection of exceptional antiques spanning centuries of craftsmanship.
 

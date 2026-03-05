@@ -31,7 +31,7 @@ const faqs = [
   {
     question: "Do you provide certificates of authenticity?",
     answer:
-      "Yes, every piece sold through Lunora Global Antiques comes with a detailed certificate of authenticity. This document includes information about the item's origin, period, materials, provenance, and any relevant historical context. For jewelry and gemstones, we also provide independent gemological reports where applicable.",
+      "Yes, every piece sold through Courtstawar Global Antiques comes with a detailed certificate of authenticity. This document includes information about the item's origin, period, materials, provenance, and any relevant historical context. For jewelry and gemstones, we also provide independent gemological reports where applicable.",
   },
   {
     question: "Can I request a custom appraisal or consultation?",

@@ -23,7 +23,7 @@ export default function ShippingPage() {
                   Complimentary Shipping
                 </h2>
                 <p>
-                  Lunora Global Antiques offers complimentary worldwide shipping on all purchases. We understand that
+                  Courtstawar Global Antiques offers complimentary worldwide shipping on all purchases. We understand that
                   antiques require exceptional care during transit, and our logistics team has extensive experience in
                   transporting valuable and fragile items safely.
                 </p>

@@ -105,10 +105,10 @@ export async function registerRoutes(
 
       const subject = productName
         ? `Inquiry: ${productName} (${productItemNumber || 'N/A'})`
-        : "General Inquiry - Lunora Global Antiques";
+        : "General Inquiry - Courtstawar Global Antiques";
 
       const htmlBody = `
-        <h2>New Inquiry from Lunora Global Antiques</h2>
+        <h2>New Inquiry from Courtstawar Global Antiques</h2>
         ${productName ? `<p><strong>Product:</strong> ${escapeHtml(productName)}</p>` : ''}
         ${productItemNumber ? `<p><strong>Item Number:</strong> ${escapeHtml(productItemNumber)}</p>` : ''}
         <p><strong>From:</strong> ${escapeHtml(name)}</p>
@@ -120,7 +120,7 @@ export async function registerRoutes(
 
       const { client, fromEmail } = await getUncachableResendClient();
       await client.emails.send({
-        from: fromEmail || "Lunora Global Antiques <onboarding@resend.dev>",
+        from: fromEmail || "Courtstawar Global Antiques <onboarding@resend.dev>",
         to: CONTACT_EMAIL,
         replyTo: email,
         subject,
@@ -147,7 +147,7 @@ export async function registerRoutes(
       const { name, email, subject, message } = parsed.data;
 
       const htmlBody = `
-        <h2>New Contact Form Message - Lunora Global Antiques</h2>
+        <h2>New Contact Form Message - Courtstawar Global Antiques</h2>
         <p><strong>From:</strong> ${escapeHtml(name)}</p>
         <p><strong>Email:</strong> ${escapeHtml(email)}</p>
         <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
@@ -157,7 +157,7 @@ export async function registerRoutes(
 
       const { client, fromEmail } = await getUncachableResendClient();
       await client.emails.send({
-        from: fromEmail || "Lunora Global Antiques <onboarding@resend.dev>",
+        from: fromEmail || "Courtstawar Global Antiques <onboarding@resend.dev>",
         to: CONTACT_EMAIL,
         replyTo: email,
         subject: `Contact: ${subject}`,
