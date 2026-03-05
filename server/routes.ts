@@ -202,12 +202,11 @@ export async function registerRoutes(
       if (!image) {
         return res.status(400).json({ message: "No image data provided" });
       }
-      const base64Data = image.includes(",") ? image.split(",")[1] : image;
-      const analysis = await analyzeProductImage(base64Data);
+      const analysis = await analyzeProductImage(image);
       res.json(analysis);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error analyzing image:", error);
-      res.status(500).json({ message: "Failed to analyze image" });
+      res.status(500).json({ message: error.message || "Failed to analyze image" });
     }
   });
 

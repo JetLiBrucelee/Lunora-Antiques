@@ -176,6 +176,23 @@ export default function AdminProductForm() {
     }
   };
 
+  const getAnalyzableImage = async (src: string): Promise<string> => {
+    if (src.startsWith("data:")) {
+      return src;
+    }
+    if (src.startsWith("http://") || src.startsWith("https://")) {
+      return src;
+    }
+    const response = await fetch(src);
+    const blob = await response.blob();
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  };
+
   const handleAnalyze = async () => {
     if (!imagePreview) {
       toast({ title: "Please select an image first", variant: "destructive" });
@@ -183,7 +200,8 @@ export default function AdminProductForm() {
     }
     setIsAnalyzing(true);
     try {
-      const res = await apiRequest("POST", "/api/admin/analyze-image", { image: imagePreview });
+      const imageData = await getAnalyzableImage(imagePreview);
+      const res = await apiRequest("POST", "/api/admin/analyze-image", { image: imageData });
       const analysis = await res.json();
       setForm((prev) => ({
         ...prev,

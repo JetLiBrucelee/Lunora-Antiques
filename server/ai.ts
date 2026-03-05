@@ -25,7 +25,32 @@ const VALID_CATEGORIES = [
   "Furniture", "Decorative Arts", "Jewelry", "Lighting", "Rugs & Textiles"
 ];
 
-export async function analyzeProductImage(base64Image: string): Promise<AIProductAnalysis> {
+function buildImageUrl(image: string): string {
+  if (image.startsWith("data:image/")) {
+    return image;
+  }
+
+  if (image.startsWith("http://") || image.startsWith("https://")) {
+    return image;
+  }
+
+  if (image.startsWith("/")) {
+    return image;
+  }
+
+  return `data:image/jpeg;base64,${image}`;
+}
+
+export async function analyzeProductImage(image: string): Promise<AIProductAnalysis> {
+  const imageUrl = buildImageUrl(image);
+
+  const isDirectUrl = imageUrl.startsWith("http://") || imageUrl.startsWith("https://");
+  const isLocalPath = imageUrl.startsWith("/") && !imageUrl.startsWith("//");
+
+  if (isLocalPath) {
+    throw new Error("Cannot analyze local image paths. Please upload a new image or use a product with an external URL.");
+  }
+
   const response = await openai.chat.completions.create({
     model: "gpt-4o",
     messages: [
@@ -50,7 +75,7 @@ Respond with ONLY valid JSON in this exact format:
   "style": "Artistic style (e.g., 'Art Nouveau', 'Georgian', 'Chippendale')",
   "productType": "Specific type (e.g., 'Mantel Clock', 'Wine Goblet', 'Pendant Necklace')",
   "suggestedPrice": 1500,
-  "dimensions": "Estimated dimensions (e.g., '12\\\"H x 8\\\"W x 6\\\"D')"
+  "dimensions": "Estimated dimensions (e.g., '12\\"H x 8\\"W x 6\\"D')"
 }`
       },
       {
@@ -63,7 +88,8 @@ Respond with ONLY valid JSON in this exact format:
           {
             type: "image_url",
             image_url: {
-              url: `data:image/jpeg;base64,${base64Image}`
+              url: imageUrl,
+              ...(isDirectUrl ? {} : {}),
             }
           }
         ]
