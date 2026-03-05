@@ -8,17 +8,20 @@ A luxury antiques e-commerce website inspired by M.S. Rau Antiques. Features a c
 - **Backend**: Express.js REST API
 - **Database**: PostgreSQL with Drizzle ORM
 - **UI Components**: Shadcn/ui component library
+- **AI**: OpenAI (via Replit AI Integrations) for product image analysis
 
 ## Project Structure
 
 ```
 client/src/
-  App.tsx              - Main app with routing (10 routes)
+  App.tsx              - Main app with routing (14 routes including admin)
   components/
     Header.tsx         - Site header with top bar (phone, location), logo, nav, search
     Footer.tsx         - Site footer with "Rare Antiques" description, shop/help/location/newsletter columns, back-to-top, social links
     ProductCard.tsx    - Product card (grid/list views) with real images
     FilterSidebar.tsx  - Collection filter sidebar
+  hooks/
+    use-admin.ts       - Admin auth hook (login/logout/session)
   lib/
     categories.ts      - Shared category icons, colors, and defaults
   pages/
@@ -32,13 +35,19 @@ client/src/
     privacy.tsx        - Privacy Policy page
     contact.tsx        - Contact Us page with form, address, map link
     authenticity.tsx   - Authenticity Guarantee page
+    admin/
+      login.tsx        - Admin login page
+      dashboard.tsx    - Admin dashboard with stats + product management
+      product-form.tsx - Add/edit product with AI image analysis
 
 server/
-  index.ts             - Express server entry
-  routes.ts            - API routes
-  storage.ts           - Database storage layer (IStorage)
-  seed.ts              - Seed data (30 antique products with images)
+  index.ts             - Express server entry (with session middleware)
+  routes.ts            - API routes (public + admin CRUD + AI analysis)
+  storage.ts           - Database storage layer (IStorage with full CRUD)
+  ai.ts                - AI product image analysis (OpenAI GPT-4o Vision)
+  seed.ts              - Seed data (1,152 antique products with images)
   db.ts                - Database connection
+  resend.ts            - Resend email client
 
 shared/
   schema.ts            - Drizzle schema (users, products)
@@ -59,6 +68,20 @@ shared/
 - Back-to-top button in footer
 - Content pages: About, FAQ, Shipping, Terms, Privacy, Contact, Authenticity
 
+## Admin Dashboard
+
+- **Login**: `/admin/login` — email: eli@courtstawar.com, password: Admin1122
+- **Dashboard**: `/admin` — stats overview (total products, categories, featured, in stock), category breakdown chart
+- **Products Management**: Product table with search, pagination, edit/delete actions
+- **Add/Edit Product**: `/admin/products/new` or `/admin/products/:id/edit`
+  - Image upload via drag & drop or file picker
+  - AI-powered auto-fill: upload image → "Analyze with AI" → auto-generates name, description, category, period, maker, material, origin, style, productType, dimensions, suggested price
+  - All fields editable before saving
+  - Auto-generated slug and item number
+  - Featured/In Stock toggles
+- **Session-based auth**: express-session with memorystore, SESSION_SECRET env var
+- **Image uploads**: saved to `client/public/images/uploads/`
+
 ## Contact Info
 
 - Phone: 256 273-1013
@@ -78,15 +101,33 @@ shared/
 - `/privacy` - Privacy Policy
 - `/contact` - Contact Us
 - `/authenticity` - Authenticity Guarantee
+- `/admin/login` - Admin login
+- `/admin` - Admin dashboard
+- `/admin/products/new` - Add new product
+- `/admin/products/:id/edit` - Edit product
 
 ## API Endpoints
 
+### Public
 - `GET /api/products` - List products with filters, pagination, sorting
 - `GET /api/products/:slug` - Get single product by slug
 - `GET /api/filters` - Get available filter options
 - `GET /api/featured` - Get featured products
-- `POST /api/inquire` - Send product inquiry email (name, email, phone, message, productName, productItemNumber)
-- `POST /api/contact` - Send contact form message (name, email, subject, message)
+- `POST /api/inquire` - Send product inquiry email
+- `POST /api/contact` - Send contact form message
+
+### Admin (protected by session auth)
+- `POST /api/admin/login` - Authenticate admin
+- `POST /api/admin/logout` - End admin session
+- `GET /api/admin/me` - Check auth status
+- `GET /api/admin/stats` - Dashboard statistics
+- `GET /api/admin/products` - List all products (admin view)
+- `GET /api/admin/products/:id` - Get single product for editing
+- `POST /api/admin/products` - Create new product
+- `PATCH /api/admin/products/:id` - Update product
+- `DELETE /api/admin/products/:id` - Delete product
+- `POST /api/admin/upload` - Upload product image (multipart)
+- `POST /api/admin/analyze-image` - AI image analysis
 
 ## Email
 
@@ -102,10 +143,9 @@ shared/
 - Push schema: `npm run db:push`
 - 1,152 total products across 9 categories (30 hand-crafted + 1,122 generated unique products)
 - 30 hand-crafted seed products use local AI-generated images at `/images/products/slug.png`
-- 1,122 generated products use ~160 unique product templates across 9 categories (Clocks, Furniture, Jewelry, Silver, Glass, Decorative Arts, Porcelain & Ceramics, Lighting, Rugs & Textiles)
-- Every product has a unique name — no duplicates. Generator uses name variation patterns for products beyond the base templates
+- 1,122 generated products use ~160 unique product templates across 9 categories
 - Images: 259 unique images (45 local + 214 rauantiques.com URLs) distributed across 9 categories (25-33 per category)
-- Max image repeat: ~6x, avg ~4.4x (down from 42x max / 20x avg with the old 56-image pool)
+- Max image repeat: ~6x, avg ~4.4x
 - Product generator in `server/product-generator.ts` uses seeded RNG for reproducible output
 - Default product sort: featured first, then by ID ascending (stable pagination)
 - Featured highlight images in `client/public/images/featured/`

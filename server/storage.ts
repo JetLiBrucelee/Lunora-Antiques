@@ -37,8 +37,12 @@ export interface IStorage {
   getProductBySlug(slug: string): Promise<Product | undefined>;
   getProductById(id: number): Promise<Product | undefined>;
   createProduct(product: InsertProduct): Promise<Product>;
+  updateProduct(id: number, data: Partial<InsertProduct>): Promise<Product | undefined>;
+  deleteProduct(id: number): Promise<boolean>;
+  getAllProductsForAdmin(): Promise<Pick<Product, 'id' | 'name' | 'category' | 'price' | 'images' | 'featured' | 'inStock' | 'itemNumber' | 'slug'>[]>;
   getFilterOptions(): Promise<FilterOptions>;
   getProductCount(): Promise<number>;
+  getCategoryStats(): Promise<{ category: string; count: number }[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -178,6 +182,39 @@ export class DatabaseStorage implements IStorage {
   async getProductCount(): Promise<number> {
     const [result] = await db.select({ count: count() }).from(products);
     return result.count;
+  }
+
+  async updateProduct(id: number, data: Partial<InsertProduct>): Promise<Product | undefined> {
+    const [product] = await db.update(products).set(data).where(eq(products.id, id)).returning();
+    return product || undefined;
+  }
+
+  async deleteProduct(id: number): Promise<boolean> {
+    const result = await db.delete(products).where(eq(products.id, id)).returning();
+    return result.length > 0;
+  }
+
+  async getAllProductsForAdmin(): Promise<Pick<Product, 'id' | 'name' | 'category' | 'price' | 'images' | 'featured' | 'inStock' | 'itemNumber' | 'slug'>[]> {
+    return db.select({
+      id: products.id,
+      name: products.name,
+      category: products.category,
+      price: products.price,
+      images: products.images,
+      featured: products.featured,
+      inStock: products.inStock,
+      itemNumber: products.itemNumber,
+      slug: products.slug,
+    }).from(products).orderBy(desc(products.id));
+  }
+
+  async getCategoryStats(): Promise<{ category: string; count: number }[]> {
+    const results = await db
+      .select({ category: products.category, count: count() })
+      .from(products)
+      .groupBy(products.category)
+      .orderBy(asc(products.category));
+    return results;
   }
 }
 

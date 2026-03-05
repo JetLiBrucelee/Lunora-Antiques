@@ -15,6 +15,9 @@ import TermsPage from "@/pages/terms";
 import PrivacyPage from "@/pages/privacy";
 import ContactPage from "@/pages/contact";
 import AuthenticityPage from "@/pages/authenticity";
+import AdminLogin from "@/pages/admin/login";
+import AdminDashboard from "@/pages/admin/dashboard";
+import AdminProductForm from "@/pages/admin/product-form";
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -43,6 +46,10 @@ function Router() {
       <Route path="/privacy" component={PrivacyPage} />
       <Route path="/contact" component={ContactPage} />
       <Route path="/authenticity" component={AuthenticityPage} />
+      <Route path="/admin/login" component={AdminLogin} />
+      <Route path="/admin/products/new" component={AdminProductForm} />
+      <Route path="/admin/products/:id/edit" component={AdminProductForm} />
+      <Route path="/admin" component={AdminDashboard} />
       <Route component={NotFound} />
     </Switch>
   );

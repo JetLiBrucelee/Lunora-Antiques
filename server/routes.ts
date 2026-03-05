@@ -1,8 +1,46 @@
-import type { Express } from "express";
+import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { z } from "zod";
+import multer from "multer";
+import path from "path";
+import fs from "fs";
 import { storage } from "./storage";
 import { getUncachableResendClient } from "./resend";
+import { analyzeProductImage } from "./ai";
+import { insertProductSchema } from "@shared/schema";
+
+const ADMIN_EMAIL = "eli@courtstawar.com";
+const ADMIN_PASSWORD = "Admin1122";
+
+const uploadDir = path.join(process.cwd(), "client", "public", "images", "uploads");
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
+
+const upload = multer({
+  storage: multer.diskStorage({
+    destination: (_req, _file, cb) => cb(null, uploadDir),
+    filename: (_req, file, cb) => {
+      const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
+      const ext = path.extname(file.originalname);
+      cb(null, `product-${uniqueSuffix}${ext}`);
+    },
+  }),
+  limits: { fileSize: 10 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    const allowed = /jpeg|jpg|png|gif|webp/;
+    const extOk = allowed.test(path.extname(file.originalname).toLowerCase());
+    const mimeOk = allowed.test(file.mimetype);
+    cb(null, extOk && mimeOk);
+  },
+});
+
+function requireAdmin(req: Request, res: Response, next: NextFunction) {
+  if (req.session?.isAdmin) {
+    return next();
+  }
+  res.status(401).json({ message: "Unauthorized" });
+}
 
 function escapeHtml(str: string): string {
   return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -30,6 +68,150 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+
+  // ── Admin Auth ────────────────────────────────────────────────
+  app.post("/api/admin/login", (req, res) => {
+    const { email, password } = req.body;
+    if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+      req.session.isAdmin = true;
+      req.session.adminEmail = email;
+      return res.json({ success: true, email });
+    }
+    res.status(401).json({ message: "Invalid email or password" });
+  });
+
+  app.post("/api/admin/logout", (req, res) => {
+    req.session.destroy((err) => {
+      if (err) {
+        return res.status(500).json({ message: "Failed to logout" });
+      }
+      res.json({ success: true });
+    });
+  });
+
+  app.get("/api/admin/me", (req, res) => {
+    if (req.session?.isAdmin) {
+      return res.json({ authenticated: true, email: req.session.adminEmail });
+    }
+    res.status(401).json({ authenticated: false });
+  });
+
+  // ── Admin Stats ───────────────────────────────────────────────
+  app.get("/api/admin/stats", requireAdmin, async (_req, res) => {
+    try {
+      const totalProducts = await storage.getProductCount();
+      const categoryStats = await storage.getCategoryStats();
+      const allProducts = await storage.getAllProductsForAdmin();
+      const featuredCount = allProducts.filter(p => p.featured).length;
+      const inStockCount = allProducts.filter(p => p.inStock).length;
+
+      res.json({
+        totalProducts,
+        categories: categoryStats.length,
+        featured: featuredCount,
+        inStock: inStockCount,
+        categoryStats,
+      });
+    } catch (error) {
+      console.error("Error fetching admin stats:", error);
+      res.status(500).json({ message: "Failed to fetch stats" });
+    }
+  });
+
+  // ── Admin Products CRUD ───────────────────────────────────────
+  app.get("/api/admin/products", requireAdmin, async (_req, res) => {
+    try {
+      const products = await storage.getAllProductsForAdmin();
+      res.json(products);
+    } catch (error) {
+      console.error("Error fetching admin products:", error);
+      res.status(500).json({ message: "Failed to fetch products" });
+    }
+  });
+
+  app.post("/api/admin/products", requireAdmin, async (req, res) => {
+    try {
+      const parsed = insertProductSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ message: "Invalid product data", errors: parsed.error.flatten() });
+      }
+      const product = await storage.createProduct(parsed.data);
+      res.status(201).json(product);
+    } catch (error) {
+      console.error("Error creating product:", error);
+      res.status(500).json({ message: "Failed to create product" });
+    }
+  });
+
+  app.get("/api/admin/products/:id", requireAdmin, async (req, res) => {
+    try {
+      const product = await storage.getProductById(parseInt(req.params.id));
+      if (!product) {
+        return res.status(404).json({ message: "Product not found" });
+      }
+      res.json(product);
+    } catch (error) {
+      console.error("Error fetching product:", error);
+      res.status(500).json({ message: "Failed to fetch product" });
+    }
+  });
+
+  app.patch("/api/admin/products/:id", requireAdmin, async (req, res) => {
+    try {
+      const parsed = insertProductSchema.partial().safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ message: "Invalid product data", errors: parsed.error.flatten() });
+      }
+      const product = await storage.updateProduct(parseInt(req.params.id), parsed.data);
+      if (!product) {
+        return res.status(404).json({ message: "Product not found" });
+      }
+      res.json(product);
+    } catch (error) {
+      console.error("Error updating product:", error);
+      res.status(500).json({ message: "Failed to update product" });
+    }
+  });
+
+  app.delete("/api/admin/products/:id", requireAdmin, async (req, res) => {
+    try {
+      const deleted = await storage.deleteProduct(parseInt(req.params.id));
+      if (!deleted) {
+        return res.status(404).json({ message: "Product not found" });
+      }
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting product:", error);
+      res.status(500).json({ message: "Failed to delete product" });
+    }
+  });
+
+  // ── Image Upload ──────────────────────────────────────────────
+  app.post("/api/admin/upload", requireAdmin, upload.single("image"), (req, res) => {
+    if (!req.file) {
+      return res.status(400).json({ message: "No image uploaded" });
+    }
+    const imageUrl = `/images/uploads/${req.file.filename}`;
+    res.json({ url: imageUrl });
+  });
+
+  // ── AI Image Analysis ────────────────────────────────────────
+  app.post("/api/admin/analyze-image", requireAdmin, async (req, res) => {
+    try {
+      const { image } = req.body;
+      if (!image) {
+        return res.status(400).json({ message: "No image data provided" });
+      }
+      const base64Data = image.includes(",") ? image.split(",")[1] : image;
+      const analysis = await analyzeProductImage(base64Data);
+      res.json(analysis);
+    } catch (error) {
+      console.error("Error analyzing image:", error);
+      res.status(500).json({ message: "Failed to analyze image" });
+    }
+  });
+
+  // ── Public Product Routes ─────────────────────────────────────
   app.get("/api/products", async (req, res) => {
     try {
       const parsedPage = req.query.page ? parseInt(req.query.page as string) : 1;
