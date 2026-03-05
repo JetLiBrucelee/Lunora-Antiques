@@ -126,10 +126,10 @@ export default function Header() {
           </div>
 
           <Link href="/" className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center select-none" data-testid="link-logo">
-            <span className="font-serif text-[20px] sm:text-[26px] tracking-[0.12em] text-foreground leading-none" style={{ fontWeight: 600 }}>
+            <span className="font-serif text-[24px] sm:text-[32px] tracking-[0.08em] text-foreground leading-none font-bold">
               COURTSTAWAR
             </span>
-            <span className="text-[7px] sm:text-[8.5px] tracking-[0.35em] text-muted-foreground/70 uppercase mt-[3px] leading-none" style={{ fontWeight: 400 }}>
+            <span className="text-[9px] sm:text-[11px] tracking-[0.3em] text-foreground/60 uppercase mt-1 leading-none font-medium">
               Global Antiques
             </span>
           </Link>
