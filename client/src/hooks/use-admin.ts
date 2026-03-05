@@ -31,8 +31,11 @@ export function useAdmin() {
       const res = await apiRequest("POST", "/api/admin/login", credentials);
       return res.json();
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/me"] });
+    onSuccess: (data: { success: boolean; email: string }) => {
+      queryClient.setQueryData(["/api/admin/me"], {
+        authenticated: true,
+        email: data.email,
+      });
       setLocation("/admin");
     },
   });
@@ -42,7 +45,7 @@ export function useAdmin() {
       await apiRequest("POST", "/api/admin/logout");
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/me"] });
+      queryClient.setQueryData(["/api/admin/me"], null);
       setLocation("/admin/login");
     },
   });

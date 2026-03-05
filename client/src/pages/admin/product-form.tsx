@@ -216,6 +216,12 @@ export default function AdminProductForm() {
     saveMutation.mutate({ ...form, images });
   };
 
+  useEffect(() => {
+    if (!authLoading && !isAuthenticated) {
+      setLocation("/admin/login");
+    }
+  }, [authLoading, isAuthenticated, setLocation]);
+
   if (authLoading || (isEditing && productLoading)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
@@ -225,7 +231,6 @@ export default function AdminProductForm() {
   }
 
   if (!isAuthenticated) {
-    setLocation("/admin/login");
     return null;
   }
 

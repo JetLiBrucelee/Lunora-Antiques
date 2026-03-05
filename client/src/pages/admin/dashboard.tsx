@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useAdmin } from "@/hooks/use-admin";
 import { useLocation, Link } from "wouter";
@@ -90,6 +90,12 @@ export default function AdminDashboard() {
     currentPage * ITEMS_PER_PAGE
   );
 
+  useEffect(() => {
+    if (!authLoading && !isAuthenticated) {
+      setLocation("/admin/login");
+    }
+  }, [authLoading, isAuthenticated, setLocation]);
+
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
@@ -99,7 +105,6 @@ export default function AdminDashboard() {
   }
 
   if (!isAuthenticated) {
-    setLocation("/admin/login");
     return null;
   }
 

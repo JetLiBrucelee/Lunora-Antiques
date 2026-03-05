@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAdmin } from "@/hooks/use-admin";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -13,15 +13,20 @@ export default function AdminLogin() {
   const { login, loginError, isLoggingIn, isAuthenticated } = useAdmin();
   const [, setLocation] = useLocation();
 
-  if (isAuthenticated) {
-    setLocation("/admin");
-    return null;
-  }
+  useEffect(() => {
+    if (isAuthenticated) {
+      setLocation("/admin");
+    }
+  }, [isAuthenticated, setLocation]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     login({ email, password });
   };
+
+  if (isAuthenticated) {
+    return null;
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#1e2a42] via-[#2a3a5c] to-[#1e2a42]">
@@ -31,9 +36,8 @@ export default function AdminLogin() {
             <Lock className="w-8 h-8 text-amber-400" />
           </div>
           <CardTitle className="text-2xl font-serif text-[#1e2a42]" data-testid="text-admin-title">
-            Admin Portal
+            Courtstawar Global Antiques Portal
           </CardTitle>
-          <p className="text-sm text-gray-500 mt-1">Courtstawar Global Antiques</p>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
