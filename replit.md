@@ -100,13 +100,16 @@ shared/
 - PostgreSQL via DATABASE_URL
 - Schema managed with Drizzle ORM
 - Push schema: `npm run db:push`
-- 1,152 total products across categories (30 hand-crafted + 1,122 generated from 11 real M.S. Rau antiques)
-- 30 hand-crafted products use local AI-generated images at `/images/products/slug.png`
-- 1,122 generated products use 11 real antique items from rauantiques.com with correct names, descriptions, prices, and images
-- Real antiques: Holtzapffel Lathe, Yates Gold Cup, Jennens Bracket Clock, Gorham Flatware, Samurai Armor, Russian Malachite Plinths, Arburo Orchestrion, Tiffany City in the Sky Window, Rundell Wine Coolers, Federal Dining Suite, Minghetti Majolica Busts
+- 1,152 total products across 9 categories (30 hand-crafted + 1,122 generated unique products)
+- 30 hand-crafted seed products use local AI-generated images at `/images/products/slug.png`
+- 1,122 generated products use ~160 unique product templates across 9 categories (Clocks, Furniture, Jewelry, Silver, Glass, Decorative Arts, Porcelain & Ceramics, Lighting, Rugs & Textiles)
+- Every product has a unique name — no duplicates. Generator uses name variation patterns for products beyond the base templates
+- Images: 45 local product images + 11 rauantiques.com images distributed by category
+- Product generator in `server/product-generator.ts` uses seeded RNG for reproducible output
+- Default product sort: featured first, then by ID ascending (stable pagination)
 - Featured highlight images in `client/public/images/featured/`
 - ProductCard and product detail page have `onError` fallback to category gradient+icon
-- Seed re-seed detects: empty images, stale Unsplash/picsum URLs, and name/image mismatches
+- Seed re-seed detects duplicate product names and triggers automatic re-seed
 
 ## Color Theme
 

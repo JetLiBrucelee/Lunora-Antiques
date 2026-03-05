@@ -131,7 +131,7 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(products)
       .where(whereClause)
-      .orderBy(orderBy)
+      .orderBy(orderBy, asc(products.id))
       .limit(limit)
       .offset(offset);
 

@@ -1,181 +1,289 @@
-const realAntiqueProducts = [
-  {
-    image: "https://rauantiques.com/cdn/shop/files/31-1333_2_4ad534fa-19c7-4258-90b5-8587c4311778.png?v=1715329754&width=700",
-    name: "Ornamental Turning Lathe by Holtzapffel & Co.",
-    shortDescription: "Antique ornamental lathe with collection of carving tools by Holtzapffel & Co.",
-    description: "A remarkable ornamental turning lathe by the celebrated firm of Holtzapffel & Co., accompanied by an extensive collection of original carving tools. This exceptional piece of precision engineering represents the pinnacle of Victorian-era craftsmanship. The lathe features intricate brass fittings and a robust iron frame, designed for the creation of decorative turned objects. Holtzapffel & Co. was renowned as the finest maker of ornamental turning lathes in the 19th century, producing instruments of unparalleled quality for discerning collectors and craftsmen.",
-    price: 188500,
-    category: "Decorative Arts",
-    period: "19th Century",
-    maker: "Holtzapffel & Co.",
-    material: "Iron & Brass",
-    origin: "British",
-    style: "Victorian",
-    productType: "Ornamental Lathe",
-    dimensions: '60"H x 48"W x 24"D',
-    itemPrefix: "31-1333",
-  },
-  {
-    image: "https://rauantiques.com/cdn/shop/files/31-6605_2_86765a7c-1135-4c30-928b-eeeb158bdade.png?v=1772352392&width=700",
-    name: "The Yates Gold Cup",
-    shortDescription: "Rare Georgian gold presentation cup, hallmarked London 1801",
-    description: "An extraordinarily rare and historically significant gold cup, hallmarked London 1801. This magnificent presentation piece was crafted as a token of respect for William Yates, bearing an eloquent inscription commemorating his important services. Gold cups of this period are exceptionally rare, as most were melted down during times of economic hardship. The elegant neoclassical form features delicate engraved decoration and a beautifully proportioned silhouette characteristic of the finest Georgian goldsmithing.",
-    price: 178500,
-    category: "Silver",
-    period: "19th Century",
-    maker: "London Goldsmith",
-    material: "Gold",
-    origin: "British",
-    style: "Georgian",
-    productType: "Presentation Cup",
-    dimensions: '8"H x 5"D',
-    itemPrefix: "31-6605",
-  },
-  {
-    image: "https://rauantiques.com/cdn/shop/files/31-5945_2.png?v=1738725491&width=700",
-    name: "Monumental Three-Train Bracket Clock by J.C. Jennens & Sons",
-    shortDescription: "Exceptional English bracket clock with three-train movement, circa 1880",
-    description: "A monumental and exceptionally rare three-train bracket clock by the distinguished English firm of J.C. Jennens & Sons, circa 1880. This imposing timepiece features an elaborately carved case with architectural details, housing a complex three-train movement with Westminster chime. The silvered dial displays Roman numerals with finely engraved spandrels and subsidiary dials. The movement strikes on a nest of eight bells with additional hour strike on a coiled gong, producing a rich and melodious sound that exemplifies the finest traditions of English clockmaking.",
-    price: 188500,
-    category: "Clocks",
-    period: "19th Century",
-    maker: "J.C. Jennens & Sons",
-    material: "Ebonized Wood & Gilt Bronze",
-    origin: "British",
-    style: "Victorian",
-    productType: "Bracket Clock",
-    dimensions: '36"H x 18"W x 12"D',
-    itemPrefix: "31-5945",
-  },
-  {
-    image: "https://rauantiques.com/cdn/shop/files/31-5437_2.png?v=1769783315&width=700",
-    name: "Gorham Sterling Silver Flatware Service, 705 Pieces",
-    shortDescription: "Monumental Gorham sterling silver flatware service, circa 1888",
-    description: "A truly monumental sterling silver flatware service by the celebrated Gorham Manufacturing Company, comprising an extraordinary 705 pieces, circa 1888. This magnificent service represents one of the largest and most complete Gorham flatware sets known to exist. Each piece is beautifully crafted with intricate pattern work and bears the Gorham hallmark. The service includes settings for every conceivable dining occasion, from formal dinner pieces to specialized serving implements, reflecting the grand dining traditions of America's Gilded Age.",
-    price: 188500,
-    category: "Silver",
-    period: "19th Century",
-    maker: "Gorham Manufacturing Co.",
-    material: "Sterling Silver",
-    origin: "American",
-    style: "Victorian",
-    productType: "Flatware Service",
-    dimensions: 'Various sizes, service for 24',
-    itemPrefix: "31-5437",
-  },
-  {
-    image: "https://rauantiques.com/cdn/shop/files/31-8776_2_42b4dea7-69b1-4a51-89d5-074f7100e494.png?v=1754421886&width=700",
-    name: "Edo Period Samurai Suit of Armor",
-    shortDescription: "Authentic 18th century Japanese samurai armor in exceptional condition",
-    description: "An extraordinary and authentic Edo Period samurai suit of armor dating to the 18th century. This remarkable suit represents the pinnacle of Japanese armoring traditions, featuring a finely lacquered iron and leather construction with intricate lacing in traditional colors. The kabuto (helmet) is adorned with a dramatic maedate (crest), while the menpo (face guard) displays a fierce expression designed to intimidate enemies. Every element of this armor demonstrates the extraordinary craftsmanship of Japan's master armorers, from the precisely fitted kozane (scales) to the elegant silk cording.",
-    price: 188500,
-    category: "Decorative Arts",
-    period: "18th Century",
-    maker: "Japanese Master Armorer",
-    material: "Iron, Leather & Silk",
-    origin: "Japanese",
-    style: "Edo",
-    productType: "Suit of Armor",
-    dimensions: '66"H x 24"W x 18"D',
-    itemPrefix: "31-8776",
-  },
-  {
-    image: "https://rauantiques.com/cdn/shop/files/29-3001_2.png?v=1758655627&width=700",
-    name: "Russian Malachite and Pietre Dure Plinths",
-    shortDescription: "Pair of antique Russian pietre dure plinths with malachite and semi-precious stones, circa 1825",
-    description: "A magnificent pair of Russian pietre dure plinths crafted with exquisite malachite and semi-precious stone inlay, circa 1825. These exceptional decorative objects exemplify the finest traditions of Russian lapidary arts during the Imperial period. Each plinth features beautifully figured malachite panels set within elaborate borders of contrasting semi-precious stones, creating a stunning visual effect. The masterful stone cutting and fitting techniques demonstrate the extraordinary skill of Russian craftsmen who supplied the Imperial court with objects of the highest quality.",
-    price: 168500,
-    category: "Decorative Arts",
-    period: "19th Century",
-    maker: "Imperial Russian Workshop",
-    material: "Malachite & Semi-Precious Stones",
-    origin: "Russian",
-    style: "Neoclassical",
-    productType: "Decorative Plinths",
-    dimensions: '12"H x 10"W x 10"D each',
-    itemPrefix: "29-3001",
-  },
-  {
-    image: "https://rauantiques.com/cdn/shop/files/29-9092_2.png?v=1715329180&width=700",
-    name: "Arburo Orchestrion Organ by Bursens and Roels",
-    shortDescription: "Art Deco orchestrion dance hall organ with 168 pipes, circa 1928-29",
-    description: "A spectacular Arburo orchestrion dance hall organ by the Belgian firm of Bursens and Roels, circa 1928-29. This magnificent mechanical musical instrument features 168 organ pipes, an integrated accordion mechanism, and a full percussion section including drums, cymbals, and xylophone. The Art Deco case is elaborately decorated with colorful painted panels and geometric designs characteristic of the period. Orchestrions of this scale and complexity are exceptionally rare survivors, as most were destroyed during World War II. This instrument has been meticulously maintained and remains in playing condition.",
-    price: 168500,
-    category: "Decorative Arts",
-    period: "20th Century",
-    maker: "Bursens & Roels",
-    material: "Wood, Metal & Glass",
-    origin: "Belgian",
-    style: "Art Deco",
-    productType: "Orchestrion Organ",
-    dimensions: '96"H x 120"W x 36"D',
-    itemPrefix: "29-9092",
-  },
-  {
-    image: "https://rauantiques.com/cdn/shop/files/32-1275_2.png?v=1767187605&width=700",
-    name: "Tiffany Studios City in the Sky Window",
-    shortDescription: "Rare Tiffany Studios stained glass window, circa 1920",
-    description: "An exceptionally rare and important stained glass window by Tiffany Studios, known as 'City in the Sky,' circa 1920. This breathtaking work of art showcases Louis Comfort Tiffany's revolutionary glass-making techniques at their most ambitious. The window depicts an ethereal cityscape floating among luminous clouds, rendered in Tiffany's signature opalescent and confetti glass. The extraordinary range of colors and textures creates a mesmerizing interplay of light that changes throughout the day. Windows of this quality and scale from Tiffany Studios are exceedingly rare on the open market.",
-    price: 164500,
-    category: "Glass",
-    period: "20th Century",
-    maker: "Tiffany Studios",
-    material: "Stained Glass & Lead",
-    origin: "American",
-    style: "Art Nouveau",
-    productType: "Stained Glass Window",
-    dimensions: '72"H x 48"W',
-    itemPrefix: "32-1275",
-  },
-  {
-    image: "https://rauantiques.com/cdn/shop/files/32-1818_2_1178c42d-43aa-4df0-b428-1c02d548b421.png?v=1772370937&width=700",
-    name: "Set of Four George III Silver Wine Coolers by Rundell, Bridge & Rundell",
-    shortDescription: "Four Georgian silver wine coolers by Rundell, Bridge & Rundell, London 1806",
-    description: "A magnificent and historically important set of four George III silver wine coolers by the renowned Royal goldsmiths Rundell, Bridge & Rundell, hallmarked London 1806. Made by the celebrated silversmiths Digby Scott and Benjamin Smith, these exceptional wine coolers feature bold campana forms with applied vine and grape decoration, shell-capped handles, and gadrooned borders. Rundell, Bridge & Rundell served as goldsmiths to King George III and produced some of the finest silver of the Regency period. Sets of four wine coolers of this quality and provenance are extraordinarily rare.",
-    price: 148500,
-    category: "Silver",
-    period: "19th Century",
-    maker: "Rundell, Bridge & Rundell",
-    material: "Sterling Silver",
-    origin: "British",
-    style: "Regency",
-    productType: "Wine Coolers",
-    dimensions: '10"H x 9"D each',
-    itemPrefix: "32-1818",
-  },
-  {
-    image: "https://rauantiques.com/cdn/shop/files/29-1585_2_609c44fa-bbec-443f-8c7f-3ccd6ca749b2.png?v=1758655615&width=700",
-    name: "American Federal Style Dining Room Suite, 19 Pieces",
-    shortDescription: "Complete American Federal Revival dining suite, circa 1880",
-    description: "A grand and complete American Federal Revival dining room suite comprising 19 pieces, circa 1880. This exceptional ensemble includes a monumental dining table with multiple leaves, a set of dining chairs, and matching sideboards, all crafted in the finest tradition of American cabinetmaking. The suite features the characteristic inlaid decoration, shield-back chairs, and tapered legs associated with the Federal style. The rich mahogany displays a beautiful figured grain and warm patina developed over more than a century. Complete dining suites of this quality and scope are exceptionally rare.",
-    price: 148800,
-    category: "Furniture",
-    period: "19th Century",
-    maker: "American Cabinetmaker",
-    material: "Mahogany",
-    origin: "American",
-    style: "Federal",
-    productType: "Dining Suite",
-    dimensions: 'Table: 30"H x 120"W x 48"D',
-    itemPrefix: "29-1585",
-  },
-  {
-    image: "https://rauantiques.com/cdn/shop/files/31-3838_2_aa10773a-95f5-41f1-ab59-95d49831cace.png?v=1715329658&width=700",
-    name: "Isabella D'Este and Francesco II Gonzaga Majolica Busts by Angelo Minghetti",
-    shortDescription: "Pair of Italian majolica busts depicting Renaissance figures, circa 1880",
-    description: "A remarkable pair of Italian majolica busts by the renowned workshop of Angelo Minghetti, depicting the celebrated Renaissance figures Isabella d'Este and Francesco II Gonzaga, circa 1880. These impressive busts showcase the extraordinary skill of the Minghetti workshop in recreating the splendor of Renaissance portraiture in richly colored majolica. Isabella d'Este was known as the 'First Lady of the Renaissance' and was an avid patron of the arts. The busts feature elaborate polychrome decoration with intricate scrollwork and saturated colors characteristic of the finest 19th century Italian majolica.",
-    price: 138500,
-    category: "Decorative Arts",
-    period: "19th Century",
-    maker: "Angelo Minghetti",
-    material: "Majolica",
-    origin: "Italian",
-    style: "Renaissance Revival",
-    productType: "Bust",
-    dimensions: '24"H x 16"W x 10"D each',
-    itemPrefix: "31-3838",
-  },
+const categoryImages: Record<string, string[]> = {
+  "Clocks": [
+    "/images/products/french-empire-ormolu-mantel-clock.png",
+    "/images/products/georgian-mahogany-longcase-clock.png",
+    "/images/products/vienna-regulator-wall-clock.png",
+    "/images/products/patek-philippe-pocket-watch.png",
+    "/images/products/swiss-complicated-pocket-watch.png",
+    "https://rauantiques.com/cdn/shop/files/31-5945_2.png?v=1738725491&width=700",
+  ],
+  "Furniture": [
+    "/images/products/louis-xv-gilded-bergere-armchair.png",
+    "/images/products/chippendale-mahogany-partners-desk.png",
+    "/images/products/william-iv-mahogany-dining-table.png",
+    "/images/products/regency-rosewood-bookcase.png",
+    "/images/products/regency-mahogany-library-bookcase.png",
+    "/images/products/italian-renaissance-walnut-cabinet.png",
+    "https://rauantiques.com/cdn/shop/files/29-1585_2_609c44fa-bbec-443f-8c7f-3ccd6ca749b2.png?v=1758655615&width=700",
+  ],
+  "Jewelry": [
+    "/images/products/victorian-diamond-ruby-necklace.png",
+    "/images/products/cartier-art-deco-diamond-bracelet.png",
+    "/images/products/edwardian-diamond-tiara.png",
+    "/images/products/edwardian-sapphire-diamond-tiara.png",
+    "/images/products/art-nouveau-gold-dragonfly-brooch.png",
+    "/images/products/art-deco-emerald-diamond-bracelet.png",
+  ],
+  "Silver": [
+    "/images/products/george-iii-sterling-silver-tea-service.png",
+    "/images/products/georgian-sterling-silver-epergne.png",
+    "/images/products/faberge-silver-enamel-box.png",
+    "/images/products/paul-storr-silver-wine-cooler.png",
+    "/images/products/william-iv-silver-candelabra.png",
+    "/images/products/russian-silver-enamel-cigarette-case.png",
+    "https://rauantiques.com/cdn/shop/files/31-6605_2_86765a7c-1135-4c30-928b-eeeb158bdade.png?v=1772352392&width=700",
+    "https://rauantiques.com/cdn/shop/files/32-1818_2_1178c42d-43aa-4df0-b428-1c02d548b421.png?v=1772370937&width=700",
+    "https://rauantiques.com/cdn/shop/files/31-5437_2.png?v=1769783315&width=700",
+  ],
+  "Glass": [
+    "/images/products/tiffany-studios-favrile-glass-vase.png",
+    "/images/products/lalique-crystal-bacchantes-vase.png",
+    "/images/products/murano-glass-venetian-mirror.png",
+    "/images/products/venetian-murano-glass-mirror.png",
+    "https://rauantiques.com/cdn/shop/files/32-1275_2.png?v=1767187605&width=700",
+  ],
+  "Decorative Arts": [
+    "/images/products/art-deco-bronze-panther-sculpture.png",
+    "/images/products/japanese-meiji-bronze-vase.png",
+    "/images/products/han-dynasty-terracotta-horse.png",
+    "/images/products/renaissance-bronze-portrait-bust.png",
+    "/images/products/chinese-carved-jade-ruyi-scepter.png",
+    "/images/products/qing-dynasty-jade-carved-dragon.png",
+    "https://rauantiques.com/cdn/shop/files/31-1333_2_4ad534fa-19c7-4258-90b5-8587c4311778.png?v=1715329754&width=700",
+    "https://rauantiques.com/cdn/shop/files/31-8776_2_42b4dea7-69b1-4a51-89d5-074f7100e494.png?v=1754421886&width=700",
+    "https://rauantiques.com/cdn/shop/files/29-3001_2.png?v=1758655627&width=700",
+    "https://rauantiques.com/cdn/shop/files/29-9092_2.png?v=1715329180&width=700",
+    "https://rauantiques.com/cdn/shop/files/31-3838_2_aa10773a-95f5-41f1-ab59-95d49831cace.png?v=1715329658&width=700",
+  ],
+  "Porcelain & Ceramics": [
+    "/images/products/ming-dynasty-blue-white-porcelain-vase.png",
+    "/images/products/meissen-porcelain-figurine-group.png",
+    "/images/products/sevres-porcelain-urn-pair.png",
+    "/images/products/sevres-porcelain-potpourri-vase.png",
+  ],
+  "Lighting": [
+    "/images/products/baccarat-crystal-chandelier.png",
+    "/images/products/louis-xvi-gilt-bronze-candelabra-pair.png",
+    "/images/products/french-empire-ormolu-wall-sconces.png",
+    "/images/products/art-nouveau-galle-cameo-lamp.png",
+    "/images/products/tiffany-wisteria-table-lamp.png",
+  ],
+  "Rugs & Textiles": [
+    "/images/products/persian-silk-isfahan-rug.png",
+    "/images/products/antique-turkish-oushak-rug.png",
+    "/images/products/aubusson-tapestry-panel.png",
+  ],
+};
+
+interface ProductTemplate {
+  name: string;
+  shortDescription: string;
+  description: string;
+  price: number;
+  category: string;
+  period: string;
+  maker: string;
+  material: string;
+  origin: string;
+  style: string;
+  productType: string;
+  dimensions: string;
+}
+
+const clockProducts: ProductTemplate[] = [
+  { name: "Louis XVI Ormolu Mantel Clock with Urn Finial", shortDescription: "Gilt bronze clock with classical urn surmount", description: "A refined Louis XVI ormolu mantel clock crowned with a classical urn finial draped in laurel swags. The circular white enamel dial features Arabic numerals and blued steel hands. The eight-day silk suspension movement strikes on a bell. The rectangular base is decorated with Vitruvian scroll borders and ribbon-tied garlands, resting on toupie feet.", price: 38000, category: "Clocks", period: "18th Century", maker: "Jean-Baptiste Lepaute", material: "Gilt Bronze", origin: "French", style: "Louis XVI", productType: "Mantel Clock", dimensions: '18"H x 12"W x 6"D' },
+  { name: "English Fusee Bracket Clock by Dent", shortDescription: "Double fusee bracket clock with Westminster chime", description: "A distinguished English bracket clock by the celebrated firm of E. Dent & Co., featuring a double fusee movement with Westminster chime on eight bells. The ebonized case has brass inlay, carrying handle, and glazed side panels revealing the movement. The silvered dial bears the maker's name and displays Roman numerals with blued steel hands.", price: 28500, category: "Clocks", period: "19th Century", maker: "E. Dent & Co.", material: "Ebonized Wood & Brass", origin: "British", style: "Victorian", productType: "Bracket Clock", dimensions: '20"H x 12"W x 8"D' },
+  { name: "French Portico Clock with Marble Columns", shortDescription: "Empire portico clock with Siena marble columns", description: "An elegant French Empire portico clock featuring four Siena marble columns supporting a gilt bronze entablature. The silvered dial with engine-turned center displays Roman numerals and is flanked by applied classical figures. The pendulum with sunburst bob is visible between the columns. A striking example of Restoration period clockmaking.", price: 22000, category: "Clocks", period: "19th Century", maker: "Honoré Pons", material: "Marble & Gilt Bronze", origin: "French", style: "Empire", productType: "Portico Clock", dimensions: '20"H x 11"W x 6"D' },
+  { name: "Swiss Musical Automaton Clock", shortDescription: "Gilt clock with musical movement and singing bird", description: "An enchanting Swiss musical automaton clock featuring a singing bird mechanism concealed beneath the dome. When activated, a miniature bird emerges, flapping its wings and turning its head while producing a remarkably lifelike song. The gilt case is engraved with rococo scrollwork and the dial features painted enamel numerals.", price: 52000, category: "Clocks", period: "19th Century", maker: "Jaquet-Droz", material: "Gilt Metal & Enamel", origin: "Swiss", style: "Rococo Revival", productType: "Automaton Clock", dimensions: '14"H x 8"W x 6"D' },
+  { name: "Black Forest Carved Cuckoo Clock", shortDescription: "Monumental carved oak cuckoo clock with hunting motifs", description: "A monumental Black Forest carved oak cuckoo clock of exceptional quality, featuring deeply carved hunting trophies including a stag's head, crossed rifles, and game birds. The carved oak leaf and vine frame surrounds a painted dial. The twin-weight movement powers both the timekeeping and the cuckoo mechanism with bellows-operated call.", price: 18500, category: "Clocks", period: "19th Century", maker: "Johann Baptist Beha", material: "Carved Oak", origin: "German", style: "Black Forest", productType: "Cuckoo Clock", dimensions: '36"H x 20"W x 10"D' },
+  { name: "Art Deco Marble and Chrome Clock", shortDescription: "Streamlined marble clock with chrome geometric accents", description: "A striking Art Deco desk clock combining green onyx marble with polished chrome geometric elements. The rectangular case features stepped chrome mounts and a clean dial with baton markers. The Swiss lever movement keeps precise time. This clock perfectly captures the streamlined elegance of 1930s design.", price: 8500, category: "Clocks", period: "20th Century", maker: "ATO", material: "Marble & Chrome", origin: "French", style: "Art Deco", productType: "Desk Clock", dimensions: '8"H x 12"W x 4"D' },
+  { name: "Regency Mahogany Table Regulator", shortDescription: "Precision table regulator with deadbeat escapement", description: "A fine Regency period mahogany table regulator with silvered dial, subsidiary seconds, and maintaining power. The eight-day movement features a deadbeat escapement with jeweled pallets and a temperature-compensated pendulum. The case is of restrained elegance with brass line inlay and ogee bracket feet.", price: 42000, category: "Clocks", period: "19th Century", maker: "Vulliamy", material: "Mahogany & Brass", origin: "British", style: "Regency", productType: "Table Regulator", dimensions: '16"H x 10"W x 7"D' },
+  { name: "French Lyre Clock in Gilt Bronze", shortDescription: "Neoclassical lyre-form clock with Sèvres panels", description: "A magnificent French lyre-form mantel clock in gilt bronze with painted Sèvres porcelain panels depicting Cupid and Psyche. The pendulum, designed as a sunburst, swings gracefully between the arms of the lyre. The dial is set with paste brilliants and features enamel cartouche numerals.", price: 55000, category: "Clocks", period: "18th Century", maker: "Charles Le Roy", material: "Gilt Bronze & Porcelain", origin: "French", style: "Louis XVI", productType: "Lyre Clock", dimensions: '22"H x 10"W x 5"D' },
+  { name: "Dutch Staartklok Wall Clock", shortDescription: "Baroque painted wall clock with atlas figure", description: "A characterful Dutch staartklok wall clock with painted iron dial, elaborate scrolled bracket, and Atlas figure supporting the movement. The dial surround features polychrome painted decoration with mermaids and dolphins. The weight-driven movement with verge escapement and short pendulum dates to the early 18th century.", price: 15000, category: "Clocks", period: "18th Century", maker: "Jan van Ceulen", material: "Painted Iron & Brass", origin: "Dutch", style: "Baroque", productType: "Wall Clock", dimensions: '30"H x 14"W x 10"D' },
+  { name: "Skeleton Clock Under Glass Dome", shortDescription: "Victorian skeleton clock with passing strike", description: "An impressive Victorian skeleton clock with a pierced and engraved brass frame revealing the entire mechanism. The single fusee movement features a passing strike on a bell and maintains excellent timekeeping. Displayed under its original glass dome on an ebonized wood base. The Gothic architectural frame adds considerable visual drama.", price: 12500, category: "Clocks", period: "19th Century", maker: "Smith & Sons", material: "Brass", origin: "British", style: "Gothic Revival", productType: "Skeleton Clock", dimensions: '18"H x 10"W x 7"D' },
+  { name: "Napoleon III Boulle Mantel Clock", shortDescription: "Tortoiseshell and brass Boulle marquetry clock", description: "A sumptuous Napoleon III mantel clock with premiere partie Boulle marquetry in brass on tortoiseshell. The waisted case is of architectural form with applied gilt bronze mounts including caryatids, scrolling acanthus, and a seated figure surmount. The movement by Vincenti strikes on a bell.", price: 32000, category: "Clocks", period: "19th Century", maker: "Vincenti et Cie", material: "Tortoiseshell & Brass", origin: "French", style: "Napoleon III", productType: "Mantel Clock", dimensions: '24"H x 14"W x 7"D' },
+  { name: "Marine Chronometer by Thomas Mercer", shortDescription: "Two-day marine chronometer in mahogany box", description: "A fine two-day marine chronometer by Thomas Mercer of St. Albans, housed in a three-tier mahogany box with brass fittings. The movement features a spring detent escapement with Earnshaw-type spring, maintaining power, and a bimetallic compensation balance. The silvered dial bears the maker's name and serial number.", price: 16000, category: "Clocks", period: "20th Century", maker: "Thomas Mercer", material: "Brass & Mahogany", origin: "British", style: "Marine", productType: "Chronometer", dimensions: '7"H x 7"W x 7"D' },
+  { name: "Directoire Period Figural Mantel Clock", shortDescription: "Bronze and marble clock with reading maiden", description: "A charming French Directoire period mantel clock featuring a patinated and gilt bronze figure of a young maiden reading a book, seated atop a white Carrara marble plinth. The circular enamel dial is set into a drum case decorated with laurel wreaths. The eight-day movement by Lepaute strikes on a silvered bell.", price: 35000, category: "Clocks", period: "18th Century", maker: "Pierre Lepaute", material: "Bronze & Marble", origin: "French", style: "Directoire", productType: "Figural Clock", dimensions: '16"H x 14"W x 5"D' },
+  { name: "Astronomical Regulator by Breguet", shortDescription: "Precision astronomical clock with equation of time", description: "An exceptionally rare astronomical regulator by the house of Breguet, featuring an equation of time display, seconds beating pendulum with temperature compensation, and maintaining power. The severe yet elegant mahogany case reflects the scientific precision within. This represents the highest achievement in precision timekeeping.", price: 285000, category: "Clocks", period: "19th Century", maker: "Breguet", material: "Mahogany & Brass", origin: "French", style: "Scientific", productType: "Astronomical Regulator", dimensions: '72"H x 18"W x 10"D' },
+  { name: "Charles X Ormolu and Malachite Clock", shortDescription: "Gilt bronze clock with malachite veneered case", description: "A magnificent Charles X period mantel clock combining ormolu with malachite veneer panels. The architectural case features Corinthian columns flanking the dial and is surmounted by an eagle finial. The white enamel dial with Roman numerals houses a silk suspension movement by Pons. An opulent example of Restoration period design.", price: 45000, category: "Clocks", period: "19th Century", maker: "Pons", material: "Gilt Bronze & Malachite", origin: "French", style: "Charles X", productType: "Mantel Clock", dimensions: '22"H x 16"W x 7"D' },
+  { name: "Edwardian Silver Desk Clock by Asprey", shortDescription: "Engine-turned silver desk timepiece with travel case", description: "An elegant Edwardian silver desk clock by Asprey of London, featuring an engine-turned case with beveled glass and a circular white enamel dial. The Swiss lever movement is of fine quality. Accompanied by its original leather travel case with silk lining. Hallmarked London 1907.", price: 7800, category: "Clocks", period: "20th Century", maker: "Asprey", material: "Sterling Silver", origin: "British", style: "Edwardian", productType: "Desk Clock", dimensions: '4"H x 3"W x 2"D' },
+  { name: "Ansonia Crystal Regulator", shortDescription: "American crystal regulator with mercury pendulum", description: "A fine American crystal regulator by the Ansonia Clock Company with visible mercury pendulum and beveled glass panels on all four sides. The gilt brass case features Corinthian columns and foliate ornament. The eight-day movement strikes on a gong and keeps excellent time.", price: 6500, category: "Clocks", period: "19th Century", maker: "Ansonia Clock Co.", material: "Gilt Brass & Glass", origin: "American", style: "Victorian", productType: "Crystal Regulator", dimensions: '18"H x 8"W x 6"D' },
+  { name: "Carriage Clock with Grand Sonnerie", shortDescription: "French carriage clock with grande sonnerie striking", description: "A superb French carriage clock with grande sonnerie striking, repeating on demand the hours and quarters on two gongs. The gorge case features beveled glass panels and the movement has a lever platform escapement. The rear door reveals the beautifully finished movement. A complex and desirable timepiece.", price: 24000, category: "Clocks", period: "19th Century", maker: "Drocourt", material: "Gilt Brass & Glass", origin: "French", style: "Victorian", productType: "Carriage Clock", dimensions: '7"H x 4"W x 3.5"D' },
+  { name: "Baroque Astronomical Table Clock", shortDescription: "Complex astronomical clock with celestial display", description: "A remarkable Baroque-style astronomical table clock with rotating celestial dial showing the position of the sun and moon through the zodiac. The elaborate gilt case features mythological figures and astronomical instruments in relief. The movement indicates hours, minutes, day, date, month, and moon phase.", price: 175000, category: "Clocks", period: "18th Century", maker: "Gerhard Emmoser", material: "Gilt Bronze", origin: "Austrian", style: "Baroque", productType: "Astronomical Clock", dimensions: '14"H x 10"W x 8"D' },
+  { name: "Art Nouveau Mantel Clock with Maiden", shortDescription: "Flowing bronze clock with whiplash organic forms", description: "An exquisite Art Nouveau mantel clock in patinated bronze depicting a young maiden emerging from flowing organic forms. The whiplash curves and naturalistic details are characteristic of the finest French Art Nouveau metalwork. The dial is set with iridescent enamel numerals. The movement by Samuel Marti is of excellent quality.", price: 28000, category: "Clocks", period: "20th Century", maker: "Samuel Marti", material: "Patinated Bronze", origin: "French", style: "Art Nouveau", productType: "Mantel Clock", dimensions: '16"H x 14"W x 6"D' },
+  { name: "George III Mahogany Bracket Clock by Barraud", shortDescription: "Eight-day verge bracket clock with pull repeat", description: "A fine George III mahogany bracket clock by Barraud of Cornhill with an eight-day verge escapement movement and pull quarter repeat on six bells. The arched brass dial features a strike/silent subsidiary and the silvered chapter ring bears Roman numerals. The case has a bell-top with brass carrying handle and ogee bracket feet.", price: 35000, category: "Clocks", period: "18th Century", maker: "Barraud", material: "Mahogany & Brass", origin: "British", style: "Georgian", productType: "Bracket Clock", dimensions: '20"H x 12"W x 8"D' },
+  { name: "Precision Pendule de Sympathie", shortDescription: "Double clock system with automatic synchronization", description: "An extraordinary pendule de sympathie, a pair of clocks in which the master regulator automatically corrects the time of the smaller portable clock when it is placed on the cradle. This ingenious system was invented by Breguet and represents one of the most remarkable achievements in horology. The master clock features a marble and gilt bronze case.", price: 380000, category: "Clocks", period: "19th Century", maker: "Breguet", material: "Marble & Gilt Bronze", origin: "French", style: "Empire", productType: "Pendule de Sympathie", dimensions: '20"H x 12"W x 8"D' },
+  { name: "Swedish Mora Longcase Clock", shortDescription: "Painted Gustavian longcase clock from Mora", description: "A charming Swedish Mora longcase clock in its original grey-white painted finish with carved crown and shaped door. The painted iron dial features Roman numerals and floral spandrels. The weight-driven movement with anchor escapement is of rustic but reliable construction. These distinctive Scandinavian clocks are increasingly sought after.", price: 9500, category: "Clocks", period: "19th Century", maker: "Mora Workshop", material: "Painted Pine", origin: "Swedish", style: "Gustavian", productType: "Longcase Clock", dimensions: '84"H x 18"W x 10"D' },
+  { name: "Miniature French Carriage Clock by Margaine", shortDescription: "Diminutive gilt carriage clock with alarm", description: "A diminutive French carriage clock of exceptional quality by the maker Margaine, featuring a one-piece case with polished gilt finish. The white enamel dial has an alarm subsidiary and the lever platform escapement is visible through the top glass. The movement has an additional alarm mechanism. A charming and collectible timepiece.", price: 5500, category: "Clocks", period: "19th Century", maker: "Margaine", material: "Gilt Brass", origin: "French", style: "Victorian", productType: "Carriage Clock", dimensions: '4.5"H x 2.5"W x 2"D' },
 ];
+
+const furnitureProducts: ProductTemplate[] = [
+  { name: "George III Satinwood Demilune Commode", shortDescription: "Painted satinwood commode with classical motifs", description: "A fine George III satinwood demilune commode with painted decoration in the manner of Angelica Kauffman. The shaped top above two drawers features painted panels depicting classical maidens surrounded by delicate floral arabesques and ribbon-tied swags on a pale satinwood ground. The piece rests on elegant tapered legs.", price: 48000, category: "Furniture", period: "18th Century", maker: "Attributed to Seddon, Sons & Shackleton", material: "Satinwood", origin: "British", style: "Georgian", productType: "Commode", dimensions: '34"H x 42"W x 20"D' },
+  { name: "Louis XV Kingwood Bureau Plat", shortDescription: "Serpentine bureau plat with gilt bronze mounts", description: "A magnificent Louis XV kingwood bureau plat of generous proportions, the serpentine top inset with a gilt-tooled leather writing surface. Three frieze drawers with rocaille gilt bronze handles face three false drawers on the reverse. The cabriole legs are mounted with espagnolette bronze sabots. A masterpiece of Parisian ébénisterie.", price: 85000, category: "Furniture", period: "18th Century", maker: "BVRB (Bernard II van Risenburgh)", material: "Kingwood & Bronze", origin: "French", style: "Louis XV", productType: "Bureau Plat", dimensions: '30"H x 64"W x 32"D' },
+  { name: "Victorian Rosewood Davenport", shortDescription: "Slope-top davenport with rising stationery compartment", description: "A fine Victorian rosewood davenport with a hinged slope top opening to a fitted interior and a mechanical rising stationery compartment at the rear. The right side features four real drawers while the left has four dummy drawer fronts. Carved scroll supports and turned bun feet complete this charming writing desk.", price: 14500, category: "Furniture", period: "19th Century", maker: "Gillows of Lancaster", material: "Rosewood", origin: "British", style: "Victorian", productType: "Davenport", dimensions: '34"H x 22"W x 22"D' },
+  { name: "French Art Deco Macassar Ebony Sideboard", shortDescription: "Streamlined sideboard with ivory accents", description: "A striking French Art Deco sideboard in richly figured Macassar ebony with ivory escutcheons and geometric inlay. The rectangular form features two central doors flanked by deep drawers, all raised on tapering ivory-capped legs. The interior is fitted with adjustable shelves in sycamore. A sophisticated example of 1920s French design.", price: 42000, category: "Furniture", period: "20th Century", maker: "Attributed to Émile-Jacques Ruhlmann", material: "Macassar Ebony", origin: "French", style: "Art Deco", productType: "Sideboard", dimensions: '38"H x 72"W x 20"D' },
+  { name: "American Chippendale Block-Front Secretary", shortDescription: "Block-front secretary with shell-carved interior", description: "A masterful American Chippendale block-front secretary desk in figured mahogany, the upper section with arched panel doors enclosing a fitted interior with shell-carved prospect door. The lower section features a slant-front writing surface above four graduated drawers with original brass willow hardware. A supremely important form.", price: 175000, category: "Furniture", period: "18th Century", maker: "Goddard-Townsend School", material: "Mahogany", origin: "American", style: "Chippendale", productType: "Secretary Desk", dimensions: '90"H x 40"W x 22"D' },
+  { name: "Empire Mahogany Swan-Neck Bed", shortDescription: "Lit en bateau with ormolu swan mounts", description: "A splendid French Empire lit en bateau in Cuban mahogany with magnificent gilt bronze swan-neck mounts at each end. The scrolling headboard and footboard are of equal height, creating the characteristic boat-like silhouette. Applied ormolu stars, palmettes, and classical friezes adorn the rails. A bed of truly regal proportions.", price: 38000, category: "Furniture", period: "19th Century", maker: "Jacob-Desmalter", material: "Mahogany & Bronze", origin: "French", style: "Empire", productType: "Bed", dimensions: '48"H x 62"W x 84"L' },
+  { name: "Hepplewhite Shield-Back Armchairs, Set of Eight", shortDescription: "Eight shield-back dining chairs in figured mahogany", description: "A fine set of eight Hepplewhite period shield-back dining armchairs in figured mahogany, comprising two carvers and six side chairs. The shield-shaped backs feature delicately carved Prince of Wales feather splats. The serpentine-fronted seats are upholstered in cream silk damask. Square tapered legs with spade feet.", price: 65000, category: "Furniture", period: "18th Century", maker: "Hepplewhite Workshop", material: "Mahogany", origin: "British", style: "Hepplewhite", productType: "Dining Chairs", dimensions: '38"H x 22"W x 20"D each' },
+  { name: "Italian Baroque Polychrome Console Table", shortDescription: "Carved and gilded console with marble top", description: "A dramatic Italian Baroque console table with a deeply carved and gilded apron featuring scrolling acanthus leaves, shells, and a central cartouche. The shaped Breccia marble top follows the serpentine outline of the base. Two elaborately carved cabriole legs terminate in paw feet. A theatrical piece of extraordinary presence.", price: 52000, category: "Furniture", period: "18th Century", maker: "Roman Workshop", material: "Carved Giltwood & Marble", origin: "Italian", style: "Baroque", productType: "Console Table", dimensions: '34"H x 56"W x 24"D' },
+  { name: "Gothic Revival Oak Library Table", shortDescription: "Carved oak table with trefoil arcade and lion supports", description: "A monumental Gothic Revival library table in quarter-sawn oak, the massive rectangular top above a deep apron carved with a continuous trefoil arcade. Four sturdy supports are carved as seated lions holding shields. The stretcher base features carved tracery panels. Designed for a grand Victorian library.", price: 28000, category: "Furniture", period: "19th Century", maker: "A.W.N. Pugin", material: "Quarter-Sawn Oak", origin: "British", style: "Gothic Revival", productType: "Library Table", dimensions: '30"H x 96"W x 48"D' },
+  { name: "Louis XVI Marquetry Cylinder Desk", shortDescription: "Cylinder bureau with floral marquetry panels", description: "An elegant Louis XVI marquetry cylinder desk, the roll-top decorated with a superb still-life of flowers and fruit in exotic veneers on a sycamore ground. The interior reveals a fitted writing surface with small drawers and pigeonholes. Below are three drawers with gilt bronze ring handles. Raised on slender tapered legs with sabots.", price: 72000, category: "Furniture", period: "18th Century", maker: "Jean-François Oeben", material: "Kingwood & Marquetry", origin: "French", style: "Louis XVI", productType: "Cylinder Desk", dimensions: '44"H x 48"W x 24"D' },
+  { name: "Aesthetic Movement Ebonized Cabinet", shortDescription: "Anglo-Japanese cabinet with painted panels", description: "A remarkable Aesthetic Movement ebonized display cabinet with painted and gilt panels depicting Japanese-inspired scenes of birds, butterflies, and flowering branches. The upper section features glazed doors flanking a central mirrored panel. Brass ring handles and turned gallery rails add refinement to this stylish piece.", price: 22000, category: "Furniture", period: "19th Century", maker: "Attributed to Lamb of Manchester", material: "Ebonized Wood", origin: "British", style: "Aesthetic Movement", productType: "Display Cabinet", dimensions: '72"H x 48"W x 16"D' },
+  { name: "Biedermeier Birch Secretaire à Abattant", shortDescription: "Architectural birch secretaire with ebonized columns", description: "A handsome Biedermeier secretaire à abattant in blonde birch with ebonized pilaster columns and ormolu mounts. The fall-front opens to reveal a maple-fitted interior with numerous small drawers and compartments. Below, a pair of panel doors conceals a shelved interior. The clean geometric lines are quintessentially Biedermeier.", price: 18000, category: "Furniture", period: "19th Century", maker: "Viennese Workshop", material: "Birch", origin: "Austrian", style: "Biedermeier", productType: "Secretaire", dimensions: '60"H x 38"W x 18"D' },
+  { name: "Queen Anne Walnut Chest on Stand", shortDescription: "Burl walnut highboy with cabriole legs", description: "A superb Queen Anne period walnut chest on stand featuring beautifully figured burl walnut veneer and herringbone crossbanding. The upper section has three short drawers over three long drawers, while the stand has a shaped apron with single drawer. Original brass drop handles and cabriole legs with pad feet.", price: 38000, category: "Furniture", period: "18th Century", maker: "London Workshop", material: "Walnut", origin: "British", style: "Queen Anne", productType: "Chest on Stand", dimensions: '66"H x 40"W x 22"D' },
+  { name: "Continental Rococo Serpentine Bombe Commode", shortDescription: "Serpentine bombe commode with marble top", description: "A fine Continental Rococo serpentine bombe commode with three drawers beneath a shaped grey marble top. The kingwood and tulipwood parquetry is set within crossbanded borders. Elaborate rocaille gilt bronze handles, escutcheons, corner mounts, and sabots complete the exuberant decoration. A superbly proportioned piece.", price: 56000, category: "Furniture", period: "18th Century", maker: "Attributed to Abraham Roentgen", material: "Kingwood & Tulipwood", origin: "German", style: "Rococo", productType: "Commode", dimensions: '34"H x 50"W x 24"D' },
+  { name: "American Federal Eagle Console Table", shortDescription: "Gilded eagle-base console with marble top", description: "A striking American Federal period console table supported by a carved and gilded spread-wing eagle perched on a rocky base. The eagle's head turns to one side with fierce expression. The original white marble top is of demilune form. An iconic symbol of the young American republic's enthusiasm for classical imagery.", price: 45000, category: "Furniture", period: "18th Century", maker: "Philadelphia Workshop", material: "Carved Giltwood & Marble", origin: "American", style: "Federal", productType: "Console Table", dimensions: '34"H x 42"W x 20"D' },
+  { name: "Chinese Huanghuali Altar Table", shortDescription: "Ming-style huanghuali wood altar table with everted flanges", description: "A classic Chinese altar table in prized huanghuali (yellow rosewood) with gently everted end flanges and a floating panel top of single plank construction. The elegant recessed legs are joined by a humpback stretcher carved with a scrolling cloud motif. The wood displays the characteristic golden color and beautiful grain patterns.", price: 85000, category: "Furniture", period: "17th Century", maker: "Ming Workshop", material: "Huanghuali", origin: "Chinese", style: "Ming", productType: "Altar Table", dimensions: '34"H x 72"W x 18"D' },
+  { name: "Sheraton Painted Satinwood Card Table", shortDescription: "Demilune card table with painted classical decoration", description: "A delightful Sheraton period painted satinwood card table of demilune form, the fold-over top decorated with a central oval panel depicting musical trophies surrounded by arabesque scrollwork and bellflower garlands. The square tapered legs feature painted husks. Opening to reveal a baize-lined playing surface.", price: 32000, category: "Furniture", period: "18th Century", maker: "Sheraton Workshop", material: "Satinwood", origin: "British", style: "Sheraton", productType: "Card Table", dimensions: '29"H x 36"W x 18"D' },
+  { name: "Arts and Crafts Oak Settle by Stickley", shortDescription: "Mission oak settle with leather cushions", description: "A handsome Arts and Crafts oak settle by Gustav Stickley, featuring the characteristic clean lines and exposed joinery of the Mission style. The broad flat arms above vertical slats flank a deep seat with original spring cushion in cordovan leather. The back features five vertical slats. Branded with the Stickley mark.", price: 28000, category: "Furniture", period: "20th Century", maker: "Gustav Stickley", material: "Quarter-Sawn Oak", origin: "American", style: "Arts & Crafts", productType: "Settle", dimensions: '36"H x 72"W x 28"D' },
+  { name: "Napoleon III Ebonized Vitrine Cabinet", shortDescription: "Boulle-style display cabinet with ormolu mounts", description: "A magnificent Napoleon III ebonized vitrine cabinet with elaborate brass and tortoiseshell Boulle-style marquetry panels and extensive ormolu mounts. The glazed upper section reveals velvet-lined shelves for displaying precious objects. The lower cabinet section features a pair of decorated doors. A showcase of Second Empire taste.", price: 36000, category: "Furniture", period: "19th Century", maker: "Maison Beurdeley", material: "Ebonized Wood & Bronze", origin: "French", style: "Napoleon III", productType: "Vitrine", dimensions: '84"H x 48"W x 18"D' },
+  { name: "Georgian Serpentine Mahogany Chest of Drawers", shortDescription: "Serpentine chest with canted corners and ogee feet", description: "An exceptional Georgian serpentine-fronted chest of drawers in finest figured mahogany. Four graduated long drawers with original brass swan-neck handles and escutcheons are flanked by canted and fluted corners. The shaped top follows the serpentine outline. Standing on ogee bracket feet. A piece of superb quality and condition.", price: 42000, category: "Furniture", period: "18th Century", maker: "Thomas Chippendale Circle", material: "Mahogany", origin: "British", style: "Chippendale", productType: "Chest of Drawers", dimensions: '34"H x 42"W x 22"D' },
+  { name: "Venetian Rococo Lacquered Secretary", shortDescription: "Polychrome lacquered secretary with chinoiserie scenes", description: "A superb Venetian Rococo secretary in polychrome lacquer with chinoiserie decoration depicting exotic landscapes, pagodas, and figures in the Chinese taste. The shaped fall-front opens to a fitted interior with small drawers and secret compartments. The bombé lower section features two drawers. Raised on carved cabriole legs.", price: 48000, category: "Furniture", period: "18th Century", maker: "Venetian Workshop", material: "Lacquered Wood", origin: "Italian", style: "Rococo", productType: "Secretary", dimensions: '58"H x 36"W x 20"D' },
+  { name: "Regency Brass-Inlaid Rosewood Chiffonier", shortDescription: "Rosewood chiffonier with brass grille doors and gallery", description: "An elegant Regency period rosewood chiffonier with brass line inlay and a raised shelf back with pierced brass gallery. Two silk-lined doors with brass grille fronts flank a central mirror panel. The piece rests on turned bun feet. A refined piece that epitomizes the understated luxury of the English Regency period.", price: 16500, category: "Furniture", period: "19th Century", maker: "Attributed to Marsh & Tatham", material: "Rosewood & Brass", origin: "British", style: "Regency", productType: "Chiffonier", dimensions: '54"H x 42"W x 16"D' },
+  { name: "Continental Neoclassical Commode with Marble Top", shortDescription: "Inlaid walnut commode with specimen marble top", description: "A distinguished Continental Neoclassical commode in figured walnut with geometric parquetry inlay and a specimen marble top of beautiful figuring. Three long drawers with ormolu ring handles are flanked by rounded corners with applied bronze terms. A refined piece reflecting the Continental interpretation of the Neoclassical taste.", price: 28500, category: "Furniture", period: "18th Century", maker: "Italian Workshop", material: "Walnut & Marble", origin: "Italian", style: "Neoclassical", productType: "Commode", dimensions: '34"H x 50"W x 24"D' },
+  { name: "Jacobean Oak Court Cupboard", shortDescription: "Carved oak court cupboard with ionic pilasters", description: "A magnificent Jacobean carved oak court cupboard of impressive proportions, the upper stage with carved frieze and bulbous Ionic pilasters flanking a recessed cupboard. The lower section features a pair of carved panel doors with lunette decoration. An important piece of early English furniture with rich patina.", price: 24000, category: "Furniture", period: "17th Century", maker: "English Workshop", material: "Oak", origin: "British", style: "Jacobean", productType: "Court Cupboard", dimensions: '60"H x 52"W x 22"D' },
+];
+
+const jewelryProducts: ProductTemplate[] = [
+  { name: "Belle Époque Pearl and Diamond Sautoir", shortDescription: "Natural pearl rope with diamond-set tassel pendant", description: "An exceptional Belle Époque sautoir comprising two strands of graduated natural saltwater pearls joined by a diamond-set clasp and terminating in an elaborate platinum and diamond tassel pendant. The pearls display fine orient and luster. Accompanied by a GIA pearl identification report.", price: 185000, category: "Jewelry", period: "20th Century", maker: "Cartier", material: "Platinum & Pearl", origin: "French", style: "Belle Époque", productType: "Sautoir", dimensions: '32" length' },
+  { name: "Kashmir Sapphire Ring, 12.5 Carats", shortDescription: "Cushion-cut Kashmir sapphire with diamond surround", description: "An extraordinary 12.5-carat cushion-cut Kashmir sapphire ring of the finest cornflower blue color, surrounded by old European-cut diamonds totaling 2 carats. The platinum mount features delicate millegrain detail. Accompanied by Gübelin and SSEF laboratory reports confirming Kashmir origin with no evidence of heating.", price: 850000, category: "Jewelry", period: "20th Century", maker: "Chaumet", material: "Platinum", origin: "French", style: "Art Deco", productType: "Ring", dimensions: 'Size 6' },
+  { name: "Georgian Rose Gold Memorial Brooch", shortDescription: "Mourning brooch with seed pearl border and hair compartment", description: "A poignant Georgian memorial brooch in 15k rose gold with a border of seed pearls surrounding a painted ivory miniature depicting a weeping willow beside an urn. The reverse features a glazed compartment containing a plaited lock of hair. An eloquent example of the Georgian culture of mourning and remembrance.", price: 4800, category: "Jewelry", period: "18th Century", maker: "English Jeweler", material: "Gold & Ivory", origin: "British", style: "Georgian", productType: "Brooch", dimensions: '1.5" x 1.25"' },
+  { name: "Van Cleef & Arpels Mystery-Set Ruby Bracelet", shortDescription: "Iconic invisible-set ruby and diamond bracelet", description: "A superb Van Cleef & Arpels bracelet featuring the house's patented Serti Mystérieux (Mystery Setting) technique with calibré-cut Burmese rubies totaling approximately 40 carats, flanked by brilliant-cut diamond borders. The invisible setting creates a seamless mosaic of rubies without visible prongs. Signed, numbered, with original box.", price: 425000, category: "Jewelry", period: "20th Century", maker: "Van Cleef & Arpels", material: "Platinum", origin: "French", style: "Art Deco", productType: "Bracelet", dimensions: '7" length x 0.75" width' },
+  { name: "Renaissance Revival Gold and Enamel Pendant", shortDescription: "Holbeinesque pendant with pearls and gemstones", description: "A magnificent Renaissance Revival pendant in 18k gold with polychrome champlevé enamel, set with a large baroque pearl, cabochon rubies, and rose-cut diamonds. The scrolling architectural frame is decorated with winged caryatids and mythological creatures. The reverse features equally fine enamel work. In the style of Giuliano.", price: 35000, category: "Jewelry", period: "19th Century", maker: "Carlo Giuliano", material: "Gold & Enamel", origin: "British", style: "Renaissance Revival", productType: "Pendant", dimensions: '3.5"H x 2"W' },
+  { name: "Art Deco Emerald and Diamond Jabot Pin", shortDescription: "Double-ended pin with Colombian emeralds", description: "An important Art Deco jabot pin in platinum set with two terminal Colombian emeralds of vivid green color, totaling 8.5 carats, connected by a geometric bar of calibré-cut onyx and channel-set baguette diamonds. The bold contrast of green, black, and white is characteristic of the finest Art Deco jewelry design.", price: 125000, category: "Jewelry", period: "20th Century", maker: "Mauboussin", material: "Platinum", origin: "French", style: "Art Deco", productType: "Jabot Pin", dimensions: '4" length' },
+  { name: "Victorian Etruscan Revival Gold Bangle", shortDescription: "Archaeological gold bangle with wire and granulation work", description: "A superb Victorian Etruscan Revival hinged bangle in 22k gold featuring the intricate wirework and granulation techniques inspired by ancient Etruscan jewelry. The central medallion depicts a classical head in profile surrounded by concentric bands of fine gold work. The interior is smoothly finished for comfortable wear.", price: 18000, category: "Jewelry", period: "19th Century", maker: "Castellani", material: "Gold", origin: "Italian", style: "Etruscan Revival", productType: "Bangle", dimensions: '2.5" interior diameter' },
+  { name: "Burmese Ruby and Diamond Cluster Earrings", shortDescription: "Pigeon blood ruby cluster earrings, 6ct total", description: "A magnificent pair of cluster earrings each centering a pigeon blood Burmese ruby of approximately 3 carats, surrounded by pear-shaped and brilliant-cut diamonds totaling 8 carats. Mounted in platinum with yellow gold collet settings for the rubies. Accompanied by Gübelin reports confirming Burmese origin with no heat treatment.", price: 295000, category: "Jewelry", period: "20th Century", maker: "Harry Winston", material: "Platinum & Gold", origin: "American", style: "Mid-Century", productType: "Earrings", dimensions: '1" drop' },
+  { name: "Mughal Carved Emerald and Gold Necklace", shortDescription: "Carved emerald beads with gold and diamond spacers", description: "An opulent necklace comprising carved Mughal emerald beads of superb quality interspersed with gold and rose-cut diamond rondels. The emeralds are carved with scrolling foliate patterns in the Mughal tradition and display the rich saturated green color characteristic of Colombian stones. A wearable piece of art spanning cultures.", price: 165000, category: "Jewelry", period: "19th Century", maker: "Indian Workshop", material: "Gold & Emerald", origin: "Indian", style: "Mughal", productType: "Necklace", dimensions: '18" length' },
+  { name: "Edwardian Platinum and Diamond Bow Brooch", shortDescription: "Openwork bow brooch with 8ct of old-cut diamonds", description: "A magnificent Edwardian bow brooch in platinum featuring approximately 8 carats of old European and rose-cut diamonds in an elaborate openwork design. The flowing ribbon form is articulated to move naturally when worn, creating a play of light. The millegrain settings and delicate knife-edge bars are characteristic of the finest Edwardian work.", price: 48000, category: "Jewelry", period: "20th Century", maker: "Tiffany & Co.", material: "Platinum", origin: "American", style: "Edwardian", productType: "Brooch", dimensions: '3" x 2"' },
+  { name: "Egyptian Revival Scarab Bracelet", shortDescription: "Gold bracelet with genuine ancient scarabs", description: "A remarkable Egyptian Revival bracelet set with five genuine ancient Egyptian faience scarabs in rotating gold bezels connected by fine gold link chain. The scarabs date from the Middle to New Kingdom periods and bear hieroglyphic inscriptions on their flat undersides. Mounted in 18k gold, circa 1870.", price: 22000, category: "Jewelry", period: "19th Century", maker: "French Jeweler", material: "Gold & Faience", origin: "French", style: "Egyptian Revival", productType: "Bracelet", dimensions: '7.5" length' },
+  { name: "Retro Gold and Aquamarine Cocktail Ring", shortDescription: "Bold sculptural ring with 25ct aquamarine", description: "A dramatic Retro period cocktail ring featuring a rectangular step-cut aquamarine of approximately 25 carats in a bold sculptural setting of polished and textured 18k rose gold with ruby accents. The architectural design with scrolling volutes and geometric elements epitomizes the exuberant style of 1940s jewelry.", price: 32000, category: "Jewelry", period: "20th Century", maker: "Trabert & Hoeffer-Mauboussin", material: "Rose Gold", origin: "American", style: "Retro", productType: "Ring", dimensions: 'Size 7' },
+  { name: "Natural Pearl and Diamond Rivière Necklace", shortDescription: "Graduated natural pearl necklace with diamond clasp", description: "An important graduated natural saltwater pearl rivière comprising 87 pearls of fine orient, ranging from 4.5mm to 10.5mm. The diamond-set clasp is designed as a floral cluster. Accompanied by a Swiss Gemmological Institute certificate confirming all pearls are natural. Natural pearl strands of this quality are exceptionally rare.", price: 550000, category: "Jewelry", period: "19th Century", maker: "Boucheron", material: "Pearl & Platinum", origin: "French", style: "Belle Époque", productType: "Necklace", dimensions: '17" length' },
+  { name: "Art Nouveau Opal and Diamond Pendant", shortDescription: "Water opal pendant with flowing gold tendrils", description: "An enchanting Art Nouveau pendant featuring a magnificent crystal opal displaying vibrant play of color, set within flowing 18k gold tendrils of sinuous design accented with old-cut diamonds and demantoid garnets. The bail is formed as an undulating vine. A superb example of the naturalistic Art Nouveau aesthetic.", price: 28000, category: "Jewelry", period: "20th Century", maker: "Georges Fouquet", material: "Gold & Opal", origin: "French", style: "Art Nouveau", productType: "Pendant", dimensions: '2.5" x 1.5"' },
+  { name: "Georgian Table-Cut Diamond Cross Pendant", shortDescription: "Silver-set table-cut diamond cross, circa 1740", description: "A rare Georgian cross pendant set with table-cut diamonds in closed-back silver settings, typical of the early to mid-18th century. The five principal diamonds are of considerable size for the period, with smaller diamonds set in the connecting arms. The foil-backed settings create a warm glow characteristic of antique diamond jewelry.", price: 55000, category: "Jewelry", period: "18th Century", maker: "Iberian Workshop", material: "Silver & Diamond", origin: "Portuguese", style: "Georgian", productType: "Cross Pendant", dimensions: '2.75" x 2"' },
+  { name: "Victorian Scottish Agate Parure", shortDescription: "Complete Scottish pebble jewelry suite in silver", description: "A complete Victorian Scottish agate parure comprising necklace, bracelet, brooch, and earrings, set with polished specimens of local agate, jasper, carnelian, and bloodstone in engraved silver mounts. Scottish pebble jewelry was immensely popular during the Victorian era and complete suites are highly sought after.", price: 12000, category: "Jewelry", period: "19th Century", maker: "Edinburgh Silversmith", material: "Silver & Agate", origin: "British", style: "Victorian", productType: "Parure", dimensions: 'Necklace: 16" length' },
+  { name: "Buccellati Gold and Silver Leaf Bracelet", shortDescription: "Textured gold and silver cuff with naturalistic leaves", description: "A beautiful Buccellati bracelet featuring the house's signature textured gold work, depicting overlapping leaves in 18k white and yellow gold. The extraordinary surface treatment creates the appearance of finely woven fabric. Signed Buccellati with Italian hallmarks. The naturalistic design showcases Mario Buccellati's legendary craftsmanship.", price: 38000, category: "Jewelry", period: "20th Century", maker: "Buccellati", material: "Gold", origin: "Italian", style: "Mid-Century", productType: "Bracelet", dimensions: '7" length x 1.5" width' },
+  { name: "Antique Colombian Emerald Rivière", shortDescription: "Graduated Colombian emerald necklace, 45ct total", description: "An extraordinary antique rivière necklace set with graduated cushion-cut Colombian emeralds totaling approximately 45 carats in 18k gold collet settings with fine gold link connections. The emeralds are of vivid green color with moderate jardins typical of untreated Colombian stones. A necklace of museum quality.", price: 680000, category: "Jewelry", period: "19th Century", maker: "French Jeweler", material: "Gold & Emerald", origin: "French", style: "Victorian", productType: "Rivière", dimensions: '16" length' },
+  { name: "Imperial Russian Enameled Gold Cufflinks", shortDescription: "Guilloché enamel cufflinks with Romanov eagle", description: "A pair of Imperial Russian cufflinks in 14k gold with translucent royal blue guilloché enamel over engine-turned backgrounds. Each is applied with a diamond-set Imperial double-headed eagle. By the workshop of Henrik Wigström for Fabergé. With original fitted presentation box. An exquisite example of Fabergé's artistry.", price: 42000, category: "Jewelry", period: "19th Century", maker: "Fabergé", material: "Gold & Enamel", origin: "Russian", style: "Imperial", productType: "Cufflinks", dimensions: '0.75" diameter each' },
+  { name: "Tiffany & Co. Yellow Diamond Ring, 5ct", shortDescription: "Fancy Intense Yellow cushion diamond solitaire", description: "An exceptional Tiffany & Co. engagement ring featuring a 5.02-carat Fancy Intense Yellow cushion-cut diamond in the house's signature setting, flanked by trapezoid white diamond shoulders. The center stone displays vivid saturation and exceptional brilliance. Accompanied by GIA report and Tiffany documentation.", price: 285000, category: "Jewelry", period: "20th Century", maker: "Tiffany & Co.", material: "Platinum & Gold", origin: "American", style: "Contemporary", productType: "Ring", dimensions: 'Size 6.5' },
+  { name: "Georgian Paste Rivière Necklace", shortDescription: "Brilliant paste stones in silver collet settings", description: "A sparkling Georgian paste rivière necklace comprising graduated cushion-cut paste stones in closed-back silver collet settings. The finest Georgian paste was made from lead glass of exceptional clarity and brilliance, and this example displays wonderful fire. The necklace retains its original barrel clasp and is in excellent condition.", price: 8500, category: "Jewelry", period: "18th Century", maker: "London Jeweler", material: "Silver & Paste", origin: "British", style: "Georgian", productType: "Necklace", dimensions: '15" length' },
+  { name: "Art Deco Jade and Diamond Brooch", shortDescription: "Carved jade plaque brooch with diamond frame", description: "A sophisticated Art Deco brooch featuring a carved jadeite plaque of fine translucent green color within a geometric platinum frame set with calibré-cut onyx and baguette-cut diamonds. The jade is carved with stylized floral motifs. The combination of green jade, black onyx, and white diamonds is quintessentially Art Deco.", price: 65000, category: "Jewelry", period: "20th Century", maker: "Lacloche Frères", material: "Platinum & Jade", origin: "French", style: "Art Deco", productType: "Brooch", dimensions: '2.5" x 1.5"' },
+  { name: "Victorian Gold Locket with Miniature Portrait", shortDescription: "Oval gold locket with hand-painted portrait miniature", description: "A fine Victorian oval locket in 18k gold with a hand-painted portrait miniature on ivory depicting a young woman with auburn hair. The front of the locket features applied gold work with a star-set diamond. The reverse opens to a glazed compartment. Suspended from an original gold belcher chain.", price: 6500, category: "Jewelry", period: "19th Century", maker: "English Jeweler", material: "Gold & Ivory", origin: "British", style: "Victorian", productType: "Locket", dimensions: '1.75" x 1.25"' },
+];
+
+const silverProducts: ProductTemplate[] = [
+  { name: "Paul de Lamerie Silver Sauce Boats, Pair", shortDescription: "George II sauce boats by England's master silversmith", description: "An exceptional pair of George II silver sauce boats by the legendary Paul de Lamerie, hallmarked London 1735. Each features a scalloped rim, flying scroll handle, and three shell-capped hoof feet. The bodies are decorated with flat chasing depicting shells, scrollwork, and diaper patterns. Works by de Lamerie represent the pinnacle of English silver.", price: 285000, category: "Silver", period: "18th Century", maker: "Paul de Lamerie", material: "Sterling Silver", origin: "British", style: "Georgian", productType: "Sauce Boats", dimensions: '5"H x 8"W (each)' },
+  { name: "Russian Imperial Silver Samovar", shortDescription: "Ornate silver samovar with ivory handles, Moscow 1896", description: "A magnificent Russian Imperial silver samovar of traditional form with elaborate repoussé decoration of scrolling foliage and flowers. The ivory-mounted handles and spigot provide insulation. Bearing Moscow hallmarks for 1896 and the maker's mark of Fabergé's Moscow workshop. A functional and decorative masterpiece of Russian silver.", price: 95000, category: "Silver", period: "19th Century", maker: "Fabergé Moscow", material: "Silver & Ivory", origin: "Russian", style: "Imperial", productType: "Samovar", dimensions: '18"H x 12"W' },
+  { name: "George III Silver Wine Coasters, Set of Four", shortDescription: "Pierced silver coasters with turned wood bases", description: "A fine set of four George III silver wine coasters with pierced and engraved bodies depicting festoons and classical urns. Each has a turned mahogany base with central silver boss engraved with a crest. Hallmarked London 1790 with maker's mark of Robert Hennell. Sets of four are considerably rarer than pairs.", price: 28000, category: "Silver", period: "18th Century", maker: "Robert Hennell", material: "Sterling Silver", origin: "British", style: "Georgian", productType: "Wine Coasters", dimensions: '5" diameter (each)' },
+  { name: "Jensen Sterling Silver Coffee Service", shortDescription: "Modernist coffee service in the Cosmos pattern", description: "A complete Georg Jensen sterling silver coffee service in the Cosmos pattern designed by Johan Rohde, comprising coffee pot, hot water pot, cream jug, and sugar bowl on a matching tray. The clean modernist forms with organic handle details exemplify the Danish design philosophy. All pieces bear the Jensen mark.", price: 42000, category: "Silver", period: "20th Century", maker: "Georg Jensen", material: "Sterling Silver", origin: "Danish", style: "Modernist", productType: "Coffee Service", dimensions: 'Coffee pot: 9"H' },
+  { name: "William IV Silver-Gilt Centerpiece", shortDescription: "Monumental centerpiece with figural supports", description: "A monumental William IV silver-gilt centerpiece by Benjamin Smith, featuring four winged female figures supporting a cut-glass bowl, rising from a base decorated with scrolling vine and grape decoration. The richly gilded surface retains its warm original tone. Hallmarked London 1834. A centerpiece of extraordinary scale and quality.", price: 165000, category: "Silver", period: "19th Century", maker: "Benjamin Smith", material: "Silver-Gilt", origin: "British", style: "William IV", productType: "Centerpiece", dimensions: '22"H x 18"W' },
+  { name: "American Repousse Sterling Water Pitcher", shortDescription: "Kirk repousse pitcher with floral decoration", description: "A superb American repousse sterling silver water pitcher by S. Kirk & Son of Baltimore, the entire surface decorated with a profusion of flowers, including roses, chrysanthemums, and daffodils in high relief. The scroll handle terminates in a leaf. Kirk repousse silver is among the most recognizable of all American silver patterns.", price: 12000, category: "Silver", period: "19th Century", maker: "S. Kirk & Son", material: "Sterling Silver", origin: "American", style: "Victorian", productType: "Water Pitcher", dimensions: '12"H x 8"W' },
+  { name: "Russian Niello Silver Cigarette Case", shortDescription: "Moscow niello case with Kremlin panorama", description: "A fine Russian niello silver cigarette case depicting a panoramic view of the Moscow Kremlin skyline with its distinctive towers and onion domes. The interior is gilt with a sapphire thumbpiece. Hallmarked Moscow with maker's mark and 84 zolotniki standard. Niello decoration, in which a black alloy fills engraved designs, is a specialty of Russian silversmiths.", price: 6800, category: "Silver", period: "19th Century", maker: "Moscow Workshop", material: "Silver & Niello", origin: "Russian", style: "Imperial", productType: "Cigarette Case", dimensions: '4"L x 3"W' },
+  { name: "Queen Anne Britannia Silver Tankard", shortDescription: "Rare Britannia standard tankard with domed lid", description: "A rare Queen Anne Britannia standard silver tankard with a domed lid, scroll thumbpiece, and shaped handle. The plain cylindrical body with applied mid-band and skirted base is engraved with a contemporary armorial within a baroque cartouche. Hallmarked London 1707. Britannia standard tankards are among the rarest forms in English silver.", price: 75000, category: "Silver", period: "18th Century", maker: "Anthony Nelme", material: "Britannia Silver", origin: "British", style: "Queen Anne", productType: "Tankard", dimensions: '8"H x 6"D' },
+  { name: "Tiffany & Co. Chrysanthemum Pattern Flatware", shortDescription: "Service for 12 in Tiffany's most ornate pattern", description: "A magnificent Tiffany & Co. sterling silver flatware service in the celebrated Chrysanthemum pattern, comprising 144 pieces for 12 place settings. This is the most elaborate and sought-after of all Tiffany patterns, featuring scrolling chrysanthemum flowers and leaves on every handle. Each piece bears the Tiffany mark.", price: 85000, category: "Silver", period: "19th Century", maker: "Tiffany & Co.", material: "Sterling Silver", origin: "American", style: "Aesthetic", productType: "Flatware Service", dimensions: 'Various sizes, 144 pieces' },
+  { name: "French Silver Vermeil Ecuelle", shortDescription: "Two-handled covered porringer in silver-gilt", description: "A handsome French silver-gilt ecuelle (covered porringer) with two flat scroll handles, the slightly domed cover with artichoke finial. The body is engraved with a band of strapwork and foliate scrolls. Bearing Paris hallmarks for 1745 with maker's mark. The ecuelle was a standard dining vessel in 18th-century France.", price: 32000, category: "Silver", period: "18th Century", maker: "Nicolas Besnier", material: "Silver-Gilt", origin: "French", style: "Louis XV", productType: "Ecuelle", dimensions: '4"H x 12"W (incl. handles)' },
+  { name: "Arts and Crafts Hammered Silver Bowl", shortDescription: "Hand-hammered silver bowl with applied gemstones", description: "A substantial Arts and Crafts hammered silver bowl by Omar Ramsden, the planished surface displaying the marks of hand hammering that were central to the movement's aesthetic. The rim is applied with turquoise cabochons in stylized settings. The base is inscribed with the maker's signature phrase 'Omar Ramsden Me Fecit.'", price: 28000, category: "Silver", period: "20th Century", maker: "Omar Ramsden", material: "Sterling Silver", origin: "British", style: "Arts & Crafts", productType: "Bowl", dimensions: '5"H x 10"D' },
+  { name: "Odiot Silver-Gilt Dessert Service", shortDescription: "Complete dessert service with mythological motifs", description: "An opulent silver-gilt dessert service by Jean-Baptiste-Claude Odiot, comprising twelve plates, twelve forks, twelve spoons, and four serving pieces. Each piece features different mythological scenes in the neoclassical taste with grape vine and acanthus borders. Bearing Paris assay marks and Odiot's maker's mark.", price: 125000, category: "Silver", period: "19th Century", maker: "Odiot", material: "Silver-Gilt", origin: "French", style: "Empire", productType: "Dessert Service", dimensions: 'Plates: 8" diameter' },
+  { name: "Mexican Silver Tea and Coffee Service", shortDescription: "Handwrought silver service by William Spratling", description: "A distinguished Mexican silver tea and coffee service by William Spratling of Taxco, comprising coffee pot, teapot, cream jug, sugar bowl, and tray. The clean modernist forms with rosewood handles and finials reflect Spratling's fusion of pre-Columbian and modernist design principles. Each piece bears the Spratling mark.", price: 38000, category: "Silver", period: "20th Century", maker: "William Spratling", material: "Silver & Rosewood", origin: "Mexican", style: "Modernist", productType: "Tea & Coffee Service", dimensions: 'Coffee pot: 10"H' },
+  { name: "Charles II Silver Porringer", shortDescription: "Rare Commonwealth period porringer with chinoiserie", description: "A rare Charles II silver porringer with two scroll handles, the body decorated with chinoiserie scenes featuring exotic birds and pagodas in flat chasing. The domed cover has a twisted wire thumbpiece. Hallmarked London 1662. Porringers of the Commonwealth and early Restoration period are exceptionally rare survivors.", price: 65000, category: "Silver", period: "17th Century", maker: "London Silversmith", material: "Sterling Silver", origin: "British", style: "Restoration", productType: "Porringer", dimensions: '4"H x 7"W (incl. handles)' },
+  { name: "Buccellati Silver Picture Frame Collection", shortDescription: "Set of four hand-engraved silver frames", description: "A collection of four Buccellati sterling silver picture frames in varying sizes, each featuring the house's distinctive hand-engraved surface treatments including the rigato and ornato patterns. The textured silver surfaces create a remarkably luxurious tactile quality. All signed Buccellati with Italian hallmarks.", price: 18000, category: "Silver", period: "20th Century", maker: "Buccellati", material: "Sterling Silver", origin: "Italian", style: "Contemporary", productType: "Picture Frames", dimensions: 'Ranging 5"x7" to 8"x10"' },
+  { name: "Scandinavian Silver Covered Beaker", shortDescription: "Baroque parcel-gilt beaker with coin inset", description: "A fine Scandinavian Baroque parcel-gilt silver covered beaker with a coin inset into the lid, the body decorated with elaborate repoussé depicting hunting scenes in a forest landscape. The interior is fully gilt. Bearing Swedish assay marks for 1698. A classic form of Scandinavian silver.", price: 42000, category: "Silver", period: "17th Century", maker: "Swedish Silversmith", material: "Parcel-Gilt Silver", origin: "Swedish", style: "Baroque", productType: "Covered Beaker", dimensions: '8"H x 4"D' },
+];
+
+const glassProducts: ProductTemplate[] = [
+  { name: "Emile Gallé Cameo Landscape Vase", shortDescription: "Monumental Gallé cameo vase with Alpine lake scene", description: "A monumental Emile Gallé cameo glass vase depicting a serene Alpine lake landscape with mountains, pine trees, and sailing boats in multiple layers of acid-etched glass. The graduated color from amber at the base to deep purple at the rim creates a dramatic atmospheric effect. Signed in cameo 'Gallé.'", price: 38000, category: "Glass", period: "20th Century", maker: "Emile Gallé", material: "Cameo Glass", origin: "French", style: "Art Nouveau", productType: "Vase", dimensions: '18"H x 8"D' },
+  { name: "Venetian Lattimo Glass Goblet", shortDescription: "16th century vetro a retorti goblet", description: "An exceptionally rare Venetian lattimo glass goblet with vetro a retorti (twisted net) decoration in white and clear glass. The conical bowl sits on a hollow blown stem with applied prunts and a folded foot. Dating from the mid-16th century, this represents the golden age of Murano glassmaking. Museum quality.", price: 85000, category: "Glass", period: "16th Century", maker: "Murano Glasshouse", material: "Glass", origin: "Italian", style: "Renaissance", productType: "Goblet", dimensions: '8"H x 4"D' },
+  { name: "Daum Nancy Rain Scene Lamp", shortDescription: "Acid-etched and enameled lamp with rain motif", description: "A remarkable Daum Nancy table lamp with a domed shade and baluster base both decorated with an acid-etched and enameled rain scene depicting trees in a landscape under storm clouds. The multiple layers of mottled glass create extraordinary depth. Signed 'Daum Nancy' with the Cross of Lorraine.", price: 45000, category: "Glass", period: "20th Century", maker: "Daum Nancy", material: "Art Glass", origin: "French", style: "Art Nouveau", productType: "Table Lamp", dimensions: '22"H x 14"D' },
+  { name: "Steuben Aurene Glass Bowl", shortDescription: "Iridescent gold Aurene art glass bowl", description: "A superb Steuben gold Aurene glass bowl displaying the rich iridescent surface finish developed by Frederick Carder. The organic form features a pulled rim creating an undulating edge. The surface shimmers with golden, blue, and purple iridescence reminiscent of ancient Roman glass. Signed with acid stamp.", price: 8500, category: "Glass", period: "20th Century", maker: "Steuben Glass Works", material: "Art Glass", origin: "American", style: "Art Nouveau", productType: "Bowl", dimensions: '5"H x 12"D' },
+  { name: "Bohemian Ruby Glass Goblet with Lid", shortDescription: "Ruby-stained and engraved covered goblet", description: "A magnificent Bohemian ruby-stained and copper-wheel engraved covered goblet depicting a stag hunting scene within oval panels, surrounded by scrolling foliate engraving. The faceted stem and foot are also ruby-stained with clear panels. The domed lid has a ball finial. An impressive example of Bohemian glass artistry.", price: 12000, category: "Glass", period: "19th Century", maker: "Bohemian Glasshouse", material: "Ruby Glass", origin: "Czech", style: "Biedermeier", productType: "Goblet", dimensions: '14"H x 5"D' },
+  { name: "René Lalique Serpent Vase", shortDescription: "Opalescent glass vase with coiled serpent design", description: "A striking René Lalique 'Serpent' vase in opalescent glass, the body encircled by a sinuous coiled serpent in high relief. The opalescent quality of the glass gives the serpent an ethereal, almost translucent appearance that changes character with different lighting. Signed 'R. Lalique France.' A powerful and iconic design.", price: 35000, category: "Glass", period: "20th Century", maker: "René Lalique", material: "Opalescent Glass", origin: "French", style: "Art Deco", productType: "Vase", dimensions: '10"H x 6"D' },
+  { name: "Loetz Papillon Iridescent Vase", shortDescription: "Papillon pattern vase with silver overlay", description: "An exceptional Loetz Papillon iridescent glass vase with applied silver overlay in a flowing Art Nouveau pattern. The deep purple base glass is covered with a brilliant golden-green iridescent surface that shifts colors as it catches the light. The silver overlay adds structural definition to the organic form. A tour de force.", price: 22000, category: "Glass", period: "20th Century", maker: "Loetz", material: "Iridescent Glass", origin: "Austrian", style: "Art Nouveau", productType: "Vase", dimensions: '10"H x 5"D' },
+  { name: "Georgian Cut Glass Chandelier", shortDescription: "Georgian waterfall chandelier with crystal drops", description: "A magnificent Georgian cut glass chandelier of waterfall design with multiple tiers of faceted crystal drops cascading from a gilt brass frame. The chandelier has eight candle arms with drip pans and festoons of button-cut chains. When illuminated, the thousands of facets create a spectacular cascade of prismatic light.", price: 65000, category: "Glass", period: "18th Century", maker: "William Parker", material: "Cut Crystal", origin: "British", style: "Georgian", productType: "Chandelier", dimensions: '42"H x 30"D' },
+  { name: "Dale Chihuly Glass Seaform Set", shortDescription: "Multi-piece contemporary art glass installation", description: "A stunning Dale Chihuly Seaform set comprising five interrelated glass forms in shades of coral, amber, and translucent celadon. The organic undulating shapes evoke sea creatures and shells. Each piece is individually blown and shaped, creating a harmonious group that exemplifies Chihuly's mastery of studio glass.", price: 48000, category: "Glass", period: "20th Century", maker: "Dale Chihuly", material: "Blown Glass", origin: "American", style: "Contemporary", productType: "Art Glass Set", dimensions: '12"H x 24"W x 18"D overall' },
+  { name: "Whitefriars Glass Banjo Vase in Tangerine", shortDescription: "Geoffrey Baxter textured glass in bright tangerine", description: "A bold and collectible Whitefriars 'Banjo' vase in the desirable tangerine colorway, designed by Geoffrey Baxter. The textured bark-like surface was created by pressing molten glass into a textured mold. This iconic mid-century British design has become one of the most recognized and collected art glass forms.", price: 4500, category: "Glass", period: "20th Century", maker: "Geoffrey Baxter for Whitefriars", material: "Glass", origin: "British", style: "Mid-Century Modern", productType: "Vase", dimensions: '12"H x 6"W' },
+  { name: "Ancient Roman Glass Unguentarium", shortDescription: "Intact Roman blown glass perfume bottle", description: "An intact ancient Roman blown glass unguentarium (perfume bottle) with a long neck, globular body, and flared rim. The glass displays beautiful iridescent weathering in shades of blue, green, and gold acquired over two millennia of burial. Dating from the 1st-2nd century AD. Accompanied by a thermoluminescence report.", price: 8500, category: "Glass", period: "1st Century", maker: "Roman Glassblower", material: "Ancient Glass", origin: "Roman", style: "Classical", productType: "Unguentarium", dimensions: '6"H x 2.5"D' },
+  { name: "Orrefors Ariel Vase by Edvin Öhrström", shortDescription: "Internal bubble-pattern art glass vase", description: "A rare Orrefors Ariel vase by Edvin Öhrström, featuring trapped air bubbles forming geometric patterns within thick layers of colored and clear glass. The Ariel technique, developed at Orrefors in the 1930s, creates internal decoration of extraordinary complexity and beauty. Signed and numbered on the base.", price: 15000, category: "Glass", period: "20th Century", maker: "Edvin Öhrström for Orrefors", material: "Art Glass", origin: "Swedish", style: "Modernist", productType: "Vase", dimensions: '8"H x 5"D' },
+  { name: "Baccarat Millefiori Paperweight", shortDescription: "Complex millefiori cane paperweight with silhouettes", description: "A superb antique Baccarat millefiori paperweight featuring a closely packed arrangement of colorful canes including signature silhouette canes depicting animals and flowers. Set on a star-cut base. The clarity of the glass dome and the precision of the individual canes indicate a piece of the highest quality from the classic period.", price: 18000, category: "Glass", period: "19th Century", maker: "Baccarat", material: "Glass", origin: "French", style: "Victorian", productType: "Paperweight", dimensions: '3" diameter' },
+  { name: "Chinese Peking Glass Snuff Bottles, Pair", shortDescription: "Overlay glass snuff bottles with dragon motifs", description: "A fine pair of Chinese Peking glass snuff bottles with red overlay on a snowflake ground, carved in relief with five-clawed dragons pursuing flaming pearls amid clouds. The matching coral stoppers have ivory spoons. Peking overlay glass was made for the Imperial court and represents the finest Chinese glass artistry.", price: 12000, category: "Glass", period: "19th Century", maker: "Imperial Workshop", material: "Peking Glass", origin: "Chinese", style: "Qing", productType: "Snuff Bottles", dimensions: '3"H each' },
+  { name: "Webb Thomas Cameo Glass Vase", shortDescription: "English cameo glass with morning glory decoration", description: "A fine Thomas Webb & Sons cameo glass vase with white overlay carved to reveal a citron yellow ground, depicting trailing morning glory vines with buds and flowers. The carving displays the extraordinary skill of the English cameo glass carvers who rivaled their ancient Roman predecessors. Marked 'Thomas Webb & Sons.'", price: 28000, category: "Glass", period: "19th Century", maker: "Thomas Webb & Sons", material: "Cameo Glass", origin: "British", style: "Victorian", productType: "Vase", dimensions: '8"H x 4"D' },
+];
+
+const decorativeArtsProducts: ProductTemplate[] = [
+  { name: "Louis XIV Boulle Marquetry Casket", shortDescription: "Brass and tortoiseshell casket with ormolu mounts", description: "A magnificent Louis XIV period casket in première partie Boulle marquetry of brass on tortoiseshell, mounted with finely chased ormolu. The rectangular form with domed lid is decorated with elaborate scrolling arabesques. The interior is lined in pale blue silk with a removable tray. A superb example of the art of André-Charles Boulle.", price: 42000, category: "Decorative Arts", period: "18th Century", maker: "Boulle Workshop", material: "Tortoiseshell & Brass", origin: "French", style: "Louis XIV", productType: "Casket", dimensions: '8"H x 14"W x 10"D' },
+  { name: "Vienna Bronze Cold-Painted Fox Hunt Group", shortDescription: "Miniature bronze hunting scene with hounds and riders", description: "A charming Vienna cold-painted bronze group depicting a fox hunt in full cry, with mounted riders, hounds, and a fox rendered in meticulous miniature detail with polychrome cold-painted decoration. The naturalistic base suggests rolling English countryside. Vienna bronzes are celebrated for their extraordinary detail and realistic painting.", price: 8500, category: "Decorative Arts", period: "19th Century", maker: "Franz Bergmann", material: "Cold-Painted Bronze", origin: "Austrian", style: "Victorian", productType: "Bronze Group", dimensions: '6"H x 12"W x 8"D' },
+  { name: "Egyptian Ptolemaic Bronze Cat", shortDescription: "Ancient Egyptian bronze seated Bastet figure", description: "An important ancient Egyptian bronze figure of a seated cat representing the goddess Bastet, dating to the Ptolemaic Period (305-30 BC). The figure displays the dignified, alert posture characteristic of Egyptian feline sculptures with ears pricked forward and tail wrapped around the right side. Retains original green patina.", price: 125000, category: "Decorative Arts", period: "3rd Century BC", maker: "Egyptian Workshop", material: "Bronze", origin: "Egyptian", style: "Ptolemaic", productType: "Sculpture", dimensions: '10"H x 4"W x 7"D' },
+  { name: "Chinese Cloisonné Enamel Moon Flask", shortDescription: "Ming-style cloisonné moon flask with lotus scrolls", description: "A magnificent Chinese cloisonné enamel moon flask of compressed circular form with tubular handles, decorated with lotus scrollwork in vibrant turquoise, cobalt, red, and white enamels on a deep blue ground. The base bears a Jingtai reign mark. Cloisonné of this quality was produced for the Imperial court.", price: 65000, category: "Decorative Arts", period: "18th Century", maker: "Imperial Workshop", material: "Cloisonné Enamel", origin: "Chinese", style: "Qing", productType: "Moon Flask", dimensions: '16"H x 12"W' },
+  { name: "Art Deco Ivory and Bronze Figure by Chiparus", shortDescription: "Chryselephantine dancer figure on onyx base", description: "A superb Art Deco chryselephantine figure by Demetre Chiparus depicting an exotic dancer in an elaborate costume, her face and hands carved in fine ivory, her costume cast in cold-painted and gilded bronze. Mounted on a shaped Brazilian green onyx base. Signed 'D. H. Chiparus.' One of the most iconic Art Deco sculptors.", price: 95000, category: "Decorative Arts", period: "20th Century", maker: "Demetre Chiparus", material: "Bronze & Ivory", origin: "French", style: "Art Deco", productType: "Figure", dimensions: '24"H x 16"W x 8"D' },
+  { name: "Regency Papier-Mâché Tray on Stand", shortDescription: "Lacquered tray with mother-of-pearl inlay on gilt stand", description: "An exceptionally large Regency papier-mâché tray decorated with a floral composition of roses and convolvulus in polychrome and gilt on a black lacquer ground, with mother-of-pearl inlay creating a subtle shimmer. The tray rests on a later gilt bamboo-turned stand of appropriate proportions.", price: 8500, category: "Decorative Arts", period: "19th Century", maker: "Jennens & Bettridge", material: "Papier-Mâché", origin: "British", style: "Regency", productType: "Tray on Stand", dimensions: '22"H x 30"W x 22"D' },
+  { name: "Pair of Empire Gilt and Patinated Bronze Candelabra", shortDescription: "Winged Victory candelabra in gilt and patinated bronze", description: "A magnificent pair of Empire candelabra, each featuring a patinated bronze figure of a winged Victory holding aloft a five-light ormolu branch. The figures stand on ormolu-mounted verde antico marble columns rising from tripod bases with lion paw feet. The contrast between dark patina and rich gilding is superb.", price: 85000, category: "Decorative Arts", period: "19th Century", maker: "Pierre-Philippe Thomire", material: "Bronze & Marble", origin: "French", style: "Empire", productType: "Candelabra Pair", dimensions: '36"H x 14"W each' },
+  { name: "Qianlong Period Cinnabar Lacquer Box", shortDescription: "Deeply carved cinnabar lacquer box with landscape", description: "A fine Qianlong period Chinese cinnabar lacquer box of circular form, the lid deeply carved through numerous layers of red lacquer with a landscape scene depicting pavilions amid mountains, pine trees, and clouds. The sides are carved with a continuous band of lotus scrollwork. An impressive example of Chinese lacquer artistry.", price: 32000, category: "Decorative Arts", period: "18th Century", maker: "Imperial Workshop", material: "Cinnabar Lacquer", origin: "Chinese", style: "Qing", productType: "Box", dimensions: '4"H x 10"D' },
+  { name: "Renaissance Maiolica Istoriato Plate", shortDescription: "Narrative painted maiolica plate depicting mythology", description: "A fine Italian Renaissance istoriato maiolica plate from the workshop of Nicola da Urbino, painted with a mythological scene depicting the Judgment of Paris in vivid polychrome enamels. The reverse bears an inscription identifying the subject. Maiolica of this caliber represents the highest achievement of Italian Renaissance ceramic art.", price: 48000, category: "Decorative Arts", period: "16th Century", maker: "Nicola da Urbino", material: "Maiolica", origin: "Italian", style: "Renaissance", productType: "Plate", dimensions: '10" diameter' },
+  { name: "Viennese Enamel and Silver-Gilt Table Clock", shortDescription: "Miniature clock with painted enamel panels", description: "An exquisite Viennese enamel and silver-gilt miniature table clock, the case decorated with painted enamel panels depicting Classical and mythological scenes in the manner of 18th-century Meissen porcelain. The movement is of Swiss manufacture. Viennese enamel objects of this quality are highly sought after by collectors.", price: 24000, category: "Decorative Arts", period: "19th Century", maker: "Viennese Workshop", material: "Silver-Gilt & Enamel", origin: "Austrian", style: "Historicist", productType: "Table Clock", dimensions: '6"H x 4"W x 3"D' },
+  { name: "Japanese Shibayama Inlaid Cabinet", shortDescription: "Meiji period cabinet with ivory and shell inlay", description: "A magnificent Japanese Meiji period display cabinet with extensive Shibayama inlay of carved ivory, coral, mother-of-pearl, and hardstone depicting birds amid flowering branches. The lacquered body features gold maki-e decoration and the interior is fitted with silk-lined shelves. An exceptional example of Japanese decorative arts.", price: 55000, category: "Decorative Arts", period: "19th Century", maker: "Shibayama Workshop", material: "Lacquer & Ivory", origin: "Japanese", style: "Meiji", productType: "Cabinet", dimensions: '48"H x 36"W x 16"D' },
+  { name: "Micromosaic Panel of the Colosseum", shortDescription: "Intricate Roman micromosaic with Grand Tour subject", description: "A superb Italian micromosaic panel depicting the Colosseum in Rome, composed of thousands of minute glass tesserae creating a remarkably detailed and accurate architectural view. Set in a gilt bronze frame. Micromosaics were the premier souvenir for wealthy travelers on the Grand Tour of Italy.", price: 35000, category: "Decorative Arts", period: "19th Century", maker: "Vatican Mosaic Workshop", material: "Glass Tesserae", origin: "Italian", style: "Neoclassical", productType: "Micromosaic Panel", dimensions: '8" x 12" (panel)' },
+  { name: "Indo-Portuguese Ivory Casket", shortDescription: "Carved ivory casket with silver mounts from Goa", description: "A rare Indo-Portuguese carved ivory casket from Goa with silver mounts, the panels carved in low relief with hunting scenes depicting Portuguese noblemen on horseback among exotic flora and fauna. The silver lock plate and hinges feature repoussé decoration. These cross-cultural objects are important documents of colonial trade.", price: 42000, category: "Decorative Arts", period: "17th Century", maker: "Goan Workshop", material: "Ivory & Silver", origin: "Indian", style: "Indo-Portuguese", productType: "Casket", dimensions: '6"H x 10"W x 7"D' },
+  { name: "Pair of Sevres-Mounted Ormolu Urns", shortDescription: "Cobalt blue Sèvres vases with ormolu mounts", description: "A magnificent pair of cobalt blue Sèvres porcelain urns mounted in elaborate ormolu featuring scrolling handles, laurel garlands, and fluted pedestals. Each urn is painted with a reserve depicting galant scenes after Boucher. The rich cobalt ground and lavish gilding create objects of spectacular decorative impact.", price: 78000, category: "Decorative Arts", period: "19th Century", maker: "Sèvres & Parisian Bronzier", material: "Porcelain & Bronze", origin: "French", style: "Louis XVI Revival", productType: "Urns", dimensions: '24"H x 10"W each' },
+  { name: "Tibetan Gilt Bronze Standing Buddha", shortDescription: "Sino-Tibetan gilt bronze figure with turquoise inlay", description: "A serene Tibetan gilt bronze figure of a standing Buddha in varada mudra, the robes decorated with incised scrollwork and set with turquoise cabochons. The face displays a peaceful expression with downcast eyes. The fire gilding retains its warm golden tone. Dating to the 17th-18th century. With collection label.", price: 55000, category: "Decorative Arts", period: "18th Century", maker: "Tibetan Workshop", material: "Gilt Bronze", origin: "Tibetan", style: "Buddhist", productType: "Figure", dimensions: '18"H x 6"W x 5"D' },
+];
+
+const porcelainProducts: ProductTemplate[] = [
+  { name: "Worcester Dr. Wall Period Teapot", shortDescription: "First period Worcester with scale blue ground", description: "A fine First Period Worcester teapot with the celebrated 'scale blue' ground, painted in the atelier with exotic birds within gilt cartouche reserves. The cover has a flower finial and the spout is of hexagonal form. Bearing the crescent mark in underglaze blue. Scale blue Worcester is among the most desirable of all English porcelain.", price: 18000, category: "Porcelain & Ceramics", period: "18th Century", maker: "Worcester", material: "Porcelain", origin: "British", style: "Georgian", productType: "Teapot", dimensions: '6"H x 8"W' },
+  { name: "Chinese Export Armorial Dinner Service", shortDescription: "Famille rose dinner service with European arms", description: "A magnificent Chinese Export porcelain dinner service comprising 86 pieces, each painted in famille rose enamels with a European armorial within an elaborate scrollwork border. The service was made to special order for a noble European family and shipped from Canton in the late 18th century. An impressive survival.", price: 85000, category: "Porcelain & Ceramics", period: "18th Century", maker: "Jingdezhen Kilns", material: "Porcelain", origin: "Chinese", style: "Export", productType: "Dinner Service", dimensions: 'Various sizes, 86 pieces' },
+  { name: "Royal Copenhagen Flora Danica Plate", shortDescription: "Hand-painted botanical plate from the iconic service", description: "A hand-painted Royal Copenhagen Flora Danica plate depicting a botanical specimen with Latin inscription, from the most famous and expensive porcelain service in the world. Each Flora Danica piece is individually painted by skilled artists and takes over 100 hours to complete. The dentil-edged rim is richly gilded.", price: 5500, category: "Porcelain & Ceramics", period: "20th Century", maker: "Royal Copenhagen", material: "Porcelain", origin: "Danish", style: "Neoclassical", productType: "Plate", dimensions: '10" diameter' },
+  { name: "Berlin KPM Porcelain Plaque of Madonna", shortDescription: "Painted porcelain plaque after Raphael's Madonna", description: "A superb Berlin KPM porcelain plaque painted after Raphael's Madonna della Sedia, displaying the extraordinary technical skill for which the Berlin manufactory's plaque painters are famous. The subtle gradations of flesh tones and the depth of color in the drapery rival the finest miniature paintings. Impressed KPM and scepter marks.", price: 28000, category: "Porcelain & Ceramics", period: "19th Century", maker: "KPM Berlin", material: "Porcelain", origin: "German", style: "Historicist", productType: "Plaque", dimensions: '12" diameter' },
+  { name: "Japanese Kakiemon Elephant Incense Burner", shortDescription: "Rare Kakiemon porcelain elephant, 17th century", description: "An extremely rare Japanese Kakiemon porcelain model of an elephant decorated in iron-red, blue, turquoise, and black enamels with a detachable saddle cover forming the incense burner lid. Dating to the late 17th century, this form was widely copied by European manufactories. In remarkably fine condition.", price: 125000, category: "Porcelain & Ceramics", period: "17th Century", maker: "Kakiemon Workshop", material: "Porcelain", origin: "Japanese", style: "Kakiemon", productType: "Incense Burner", dimensions: '8"H x 10"L x 5"W' },
+  { name: "Chelsea Red Anchor Period Botanical Plate", shortDescription: "Hans Sloane botanical plate with insect painting", description: "A fine Chelsea Red Anchor period botanical plate, the center painted with a specimen plant and insects in the Hans Sloane manner, after illustrations in botanical reference books. The scalloped rim has a chocolate-brown edge. Bearing the red anchor mark. Chelsea botanical porcelain ranks among the finest English ceramic art.", price: 15000, category: "Porcelain & Ceramics", period: "18th Century", maker: "Chelsea", material: "Soft-Paste Porcelain", origin: "British", style: "Georgian", productType: "Plate", dimensions: '9" diameter' },
+  { name: "Doccia Porcelain Mythological Group", shortDescription: "Italian porcelain group depicting Bacchus and Ariadne", description: "A rare and important Doccia porcelain group depicting Bacchus discovering Ariadne on the island of Naxos, modeled with characteristic Italian vivacity and painted in bold polychrome enamels. The Doccia manufactory near Florence was Italy's most important porcelain factory and pieces of this complexity are exceptional.", price: 32000, category: "Porcelain & Ceramics", period: "18th Century", maker: "Doccia", material: "Porcelain", origin: "Italian", style: "Baroque", productType: "Figurine Group", dimensions: '14"H x 10"W x 8"D' },
+  { name: "Chinese Famille Noire Rouleau Vase", shortDescription: "Kangxi period vase with black ground and enameled flowers", description: "A striking Chinese famille noire rouleau vase from the Kangxi period, the cylindrical body decorated with flowering prunus branches and rockwork in famille verte enamels on a lustrous black ground. Famille noire porcelain, with its dramatic black background, is among the rarest and most valued of all Chinese export porcelain.", price: 75000, category: "Porcelain & Ceramics", period: "18th Century", maker: "Jingdezhen Kilns", material: "Porcelain", origin: "Chinese", style: "Kangxi", productType: "Vase", dimensions: '18"H x 8"D' },
+  { name: "Wedgwood Jasperware Portland Vase Copy", shortDescription: "Limited edition black jasperware Portland Vase", description: "A fine Wedgwood black jasperware copy of the Portland Vase, one of the most celebrated objects in the history of ceramics. The white relief figures depicting the myth of Peleus and Thetis stand out against the deep black ground. Josiah Wedgwood's reproduction of the Roman cameo glass original was his greatest technical achievement.", price: 12000, category: "Porcelain & Ceramics", period: "19th Century", maker: "Wedgwood", material: "Jasperware", origin: "British", style: "Neoclassical", productType: "Vase", dimensions: '10"H x 6"D' },
+  { name: "Vienna Porcelain Covered Cup and Saucer", shortDescription: "Richly painted cup with mythological scene", description: "An exceptionally finely painted Vienna porcelain covered cup and saucer, the cup painted with a continuous mythological scene depicting the Triumph of Galatea, on a rich cobalt blue ground with elaborate raised gilding. The interior of the cup is fully gilded. Bearing the blue beehive mark. A showcase of porcelain painting virtuosity.", price: 8500, category: "Porcelain & Ceramics", period: "19th Century", maker: "Vienna", material: "Porcelain", origin: "Austrian", style: "Empire", productType: "Cup & Saucer", dimensions: 'Cup: 5"H, Saucer: 6"D' },
+  { name: "Kangxi Blue and White Gu-Form Beaker Vase", shortDescription: "Classic gu shape with underglaze blue landscape", description: "A fine Kangxi period blue and white porcelain vase of archaic gu (beaker) form, decorated with a continuous mountainous landscape with scholars in boats and rustic pavilions among pine trees. The cobalt blue painting displays the characteristic deep sapphire tones of the finest Kangxi blue and white.", price: 45000, category: "Porcelain & Ceramics", period: "18th Century", maker: "Jingdezhen Kilns", material: "Porcelain", origin: "Chinese", style: "Kangxi", productType: "Beaker Vase", dimensions: '18"H x 8"D' },
+  { name: "Derby Crown Porcelain Figure of Spring", shortDescription: "Allegorical figure from the Four Seasons series", description: "A charming Derby Crown porcelain figure of Spring from the Four Seasons series, modeled as a young woman crowned with flowers and holding a basket of blooms. The piece is decorated in soft pastel enamels with gilt details. Bearing the crowned D mark in iron-red. Derby figures have a characteristic soft elegance.", price: 4500, category: "Porcelain & Ceramics", period: "18th Century", maker: "Derby", material: "Porcelain", origin: "British", style: "Georgian", productType: "Figurine", dimensions: '10"H x 5"W x 4"D' },
+  { name: "Chinese Song Dynasty Celadon Bowl", shortDescription: "Northern Song Yaozhou celadon carved bowl", description: "An important Northern Song Dynasty Yaozhou celadon bowl with carved decoration depicting intertwined peonies beneath a lustrous olive-green glaze of exceptional depth and translucency. The carved design is revealed through the pooling of glaze in the carved channels. Song Dynasty celadon represents the highest achievement of Chinese ceramics.", price: 95000, category: "Porcelain & Ceramics", period: "11th Century", maker: "Yaozhou Kilns", material: "Stoneware", origin: "Chinese", style: "Song", productType: "Bowl", dimensions: '3"H x 8"D' },
+  { name: "Capodimonte Porcelain Snuff Box", shortDescription: "Shell-form snuff box with mythological scenes", description: "A rare Capodimonte porcelain snuff box of shell form, the exterior painted with mythological scenes in the soft pastel palette characteristic of this early Neapolitan manufactory. The interior is fully gilt. Gold-mounted hinged lid and thumbpiece. Capodimonte porcelain is among the rarest and most sought-after of all European ceramics.", price: 28000, category: "Porcelain & Ceramics", period: "18th Century", maker: "Capodimonte", material: "Soft-Paste Porcelain", origin: "Italian", style: "Baroque", productType: "Snuff Box", dimensions: '1.5"H x 3"W x 2"D' },
+  { name: "Imari Porcelain Charger with Ship", shortDescription: "Large Japanese Imari charger with Dutch ship", description: "A magnificent Japanese Imari porcelain charger of impressive proportions, painted with a central scene depicting a Dutch VOC ship surrounded by elaborate brocade-pattern borders in iron-red, underglaze blue, and gold. These large chargers were made specifically for the European export market and are iconic objects of East-West trade.", price: 18000, category: "Porcelain & Ceramics", period: "18th Century", maker: "Arita Kilns", material: "Porcelain", origin: "Japanese", style: "Imari", productType: "Charger", dimensions: '24" diameter' },
+];
+
+const lightingProducts: ProductTemplate[] = [
+  { name: "Tiffany Studios Dragonfly Table Lamp", shortDescription: "Leaded glass dragonfly shade on bronze base", description: "A magnificent Tiffany Studios table lamp featuring the celebrated Dragonfly pattern shade with seven jeweled dragonflies set against a ground of mottled green and amber glass. The shade rests on a patinated bronze tree-trunk base with root-form feet. Stamped 'Tiffany Studios New York.' Among the most desirable of all Tiffany designs.", price: 185000, category: "Lighting", period: "20th Century", maker: "Tiffany Studios", material: "Leaded Glass & Bronze", origin: "American", style: "Art Nouveau", productType: "Table Lamp", dimensions: '26"H x 20"D shade' },
+  { name: "Pair of Empire Gilt Bronze Wall Lights", shortDescription: "Figural wall sconces with winged torch bearers", description: "A pair of Empire gilt bronze wall lights, each featuring a winged figure holding a torch-form candle arm, mounted on a circular backplate decorated with laurel wreaths. The mercury gilding retains its original warm golden tone. These sconces demonstrate the archaeological interest that characterized Empire decorative arts.", price: 38000, category: "Lighting", period: "19th Century", maker: "Pierre-Philippe Thomire", material: "Gilt Bronze", origin: "French", style: "Empire", productType: "Wall Lights", dimensions: '22"H x 10"W each' },
+  { name: "Murano Glass Rezzonico Chandelier", shortDescription: "Eight-arm Venetian glass chandelier with flowers", description: "A spectacular Murano glass Rezzonico-style chandelier with eight light arms emerging from a central baluster column adorned with hand-formed glass flowers, leaves, and pendant drops in clear and polychrome glass. Named after the Palazzo Rezzonico in Venice, this style represents the most elaborate tradition of Murano lighting.", price: 48000, category: "Lighting", period: "20th Century", maker: "Murano Workshop", material: "Blown Glass", origin: "Italian", style: "Venetian", productType: "Chandelier", dimensions: '48"H x 36"D' },
+  { name: "Pairpoint Puffy Rose Bouquet Lamp", shortDescription: "Reverse-painted puffy glass shade on silver base", description: "A superb Pairpoint Puffy table lamp featuring a domed shade with molded and reverse-painted roses in naturalistic colors against a frosted ground. The shade creates a three-dimensional effect unique to Pairpoint's patented process. Mounted on an ornate silver-plated base with floral details. Signed on rim.", price: 28000, category: "Lighting", period: "20th Century", maker: "Pairpoint Corporation", material: "Glass & Silver Plate", origin: "American", style: "Art Nouveau", productType: "Table Lamp", dimensions: '22"H x 14"D shade' },
+  { name: "George III Silver Candelabra by Sheffield", shortDescription: "Five-light candelabra with telescopic center", description: "A pair of George III silver five-light candelabra with detachable branches and telescopic center columns, hallmarked Sheffield 1810. The reeded column rising from a gadrooned circular base supports scrolling reeded arms. The center column extends to accommodate either a single light or a dish for flowers. An impressive table garniture.", price: 42000, category: "Lighting", period: "19th Century", maker: "Matthew Boulton", material: "Sterling Silver", origin: "British", style: "Regency", productType: "Candelabra", dimensions: '24"H x 18"W each' },
+  { name: "Art Deco Frosted Glass Desk Lamp", shortDescription: "Geometric frosted glass and chrome lamp by Desny", description: "A rare Art Deco desk lamp by Desny of Paris featuring a geometric frosted glass shade on a polished chrome and nickel base. The clean lines and industrial materials reflect the machine aesthetic embraced by the most progressive Art Deco designers. The frosted glass diffuses light evenly for comfortable reading.", price: 15000, category: "Lighting", period: "20th Century", maker: "Desny", material: "Glass & Chrome", origin: "French", style: "Art Deco", productType: "Desk Lamp", dimensions: '16"H x 10"W' },
+  { name: "Handel Reverse-Painted Scenic Lamp", shortDescription: "Panoramic landscape shade on bronzed base", description: "A fine Handel reverse-painted table lamp with a conical shade depicting a continuous autumn landscape scene of birch trees beside a lake. The subtle palette of amber, sienna, and sage green creates a warm, atmospheric glow when illuminated. Signed 'Handel' on the shade rim and the bronzed metal base.", price: 22000, category: "Lighting", period: "20th Century", maker: "Handel Company", material: "Painted Glass & Bronze", origin: "American", style: "Arts & Crafts", productType: "Table Lamp", dimensions: '24"H x 18"D shade' },
+  { name: "Louis XV Rock Crystal Chandelier", shortDescription: "Rock crystal and gilt bronze eight-light chandelier", description: "An impressive Louis XV style rock crystal and gilt bronze chandelier with eight scrolling candle arms, the frame dressed with large faceted rock crystal drops and pendants. Rock crystal chandeliers are vastly superior to glass examples, as the natural stone produces a uniquely brilliant and warm light. An object of extraordinary luxury.", price: 125000, category: "Lighting", period: "19th Century", maker: "Maison Baguès", material: "Rock Crystal & Bronze", origin: "French", style: "Louis XV", productType: "Chandelier", dimensions: '36"H x 28"D' },
+  { name: "Prairie School Stained Glass Table Lamp", shortDescription: "Geometric stained glass in the manner of Frank Lloyd Wright", description: "A fine Prairie School stained glass table lamp with a square shade featuring geometric designs in amber, green, and iridescent glass, reminiscent of Frank Lloyd Wright's window designs. The shade rests on a cast bronze base with a square profile echoing the geometric theme. An outstanding example of American Arts and Crafts lighting.", price: 32000, category: "Lighting", period: "20th Century", maker: "Unknown Prairie School Artist", material: "Stained Glass & Bronze", origin: "American", style: "Prairie School", productType: "Table Lamp", dimensions: '22"H x 16"W shade' },
+  { name: "Baroque Brass Twelve-Light Chandelier", shortDescription: "Flemish brass chandelier with ball finial", description: "A fine Baroque brass twelve-light chandelier of traditional Flemish form with a large ball finial below, scrolling S-shaped arms arranged in two tiers, and baluster-turned stem. The brass has developed a rich warm patina over the centuries. Flemish brass chandeliers of this type have been lighting European interiors since the 17th century.", price: 18000, category: "Lighting", period: "18th Century", maker: "Flemish Workshop", material: "Brass", origin: "Flemish", style: "Baroque", productType: "Chandelier", dimensions: '30"H x 28"D' },
+  { name: "Victorian Oil Lamp Converted to Electric", shortDescription: "Cranberry glass oil lamp with brass fittings", description: "A fine Victorian oil lamp with a cranberry glass reservoir and matching shade, mounted on an ornate brass column and marble base. Sensitively converted to electricity while retaining all original glass components. The cranberry glass creates a warm, rosy glow. Complete with period glass chimney.", price: 3800, category: "Lighting", period: "19th Century", maker: "English Maker", material: "Glass & Brass", origin: "British", style: "Victorian", productType: "Table Lamp", dimensions: '28"H x 10"D shade' },
+  { name: "Mid-Century Modern Arco Floor Lamp", shortDescription: "Iconic marble and steel arc floor lamp", description: "An original Achille and Pier Giacomo Castiglioni Arco floor lamp produced by Flos, featuring a white Carrara marble base supporting a telescoping stainless steel arc with adjustable domed shade. This iconic 1962 design was created to provide overhead light without ceiling installation. An enduring symbol of Italian mid-century design.", price: 8500, category: "Lighting", period: "20th Century", maker: "Achille Castiglioni for Flos", material: "Marble & Steel", origin: "Italian", style: "Mid-Century Modern", productType: "Floor Lamp", dimensions: '95"H x 82"W' },
+];
+
+const rugsProducts: ProductTemplate[] = [
+  { name: "Antique Kashan Silk Prayer Rug", shortDescription: "Fine silk prayer rug with mihrab and chandelier design", description: "A superb antique Kashan silk prayer rug with a richly colored mihrab design incorporating a hanging chandelier motif, surrounded by scrolling vine and palmette borders. The silk pile has an extraordinary luminous quality that shifts color when viewed from different angles. The knot count exceeds 600 per square inch.", price: 85000, category: "Rugs & Textiles", period: "19th Century", maker: "Kashan Workshop", material: "Silk", origin: "Persian", style: "Traditional", productType: "Prayer Rug", dimensions: "5'6\" x 3'8\"" },
+  { name: "Savonnerie Carpet with Floral Medallion", shortDescription: "French palace carpet with central medallion", description: "A magnificent Savonnerie carpet with a large central floral medallion on a deep blue ground surrounded by scrolling acanthus leaves and garlands of flowers in the Louis XV taste. Originally woven for the French royal palaces, Savonnerie carpets represent the most luxurious form of European floor covering.", price: 165000, category: "Rugs & Textiles", period: "19th Century", maker: "Savonnerie Manufactory", material: "Wool", origin: "French", style: "Louis XV", productType: "Carpet", dimensions: "16' x 12'" },
+  { name: "Mughal Silk Embroidered Panel", shortDescription: "Zardozi gold thread embroidery on silk", description: "A magnificent Mughal silk panel with elaborate zardozi embroidery in gold and silver metallic thread depicting a garden scene with flowering trees, birds, and a central fountain. The intricate needlework demonstrates the extraordinary skill of the Mughal court embroiderers. Mounted and framed for display.", price: 32000, category: "Rugs & Textiles", period: "18th Century", maker: "Mughal Court Workshop", material: "Silk & Gold Thread", origin: "Indian", style: "Mughal", productType: "Embroidered Panel", dimensions: "48\" x 36\"" },
+  { name: "Heriz Serapi Room-Size Carpet", shortDescription: "Bold geometric Serapi carpet in earth tones", description: "A superb antique Heriz Serapi carpet of room size with a bold geometric medallion design in traditional earth tones of brick red, indigo blue, ivory, and camel. The naturally dyed wool has mellowed to produce a harmonious and sophisticated palette. Serapi carpets from the Heriz region are among the most durable and sought-after of all Persian carpets.", price: 48000, category: "Rugs & Textiles", period: "19th Century", maker: "Heriz Workshop", material: "Wool", origin: "Persian", style: "Traditional", productType: "Carpet", dimensions: "12' x 9'" },
+  { name: "Flemish Verdure Tapestry", shortDescription: "Large woodland tapestry with exotic birds", description: "A large Flemish verdure tapestry depicting an idyllic woodland scene with exotic birds and animals amid lush foliage, trees, and flowering plants. The palette of deep greens, blues, and earth tones creates a sense of depth and atmosphere. The original border with floral garlands is intact. A stunning wall decoration.", price: 75000, category: "Rugs & Textiles", period: "17th Century", maker: "Brussels Workshop", material: "Wool & Silk", origin: "Flemish", style: "Baroque", productType: "Tapestry", dimensions: "10' x 8'" },
+  { name: "Chinese Silk Court Dragon Robe", shortDescription: "Imperial yellow dragon robe with nine dragons", description: "An Imperial Chinese silk court robe (longpao) in the prestigious yellow reserved for the Emperor, embroidered with nine five-clawed dragons amid clouds pursuing flaming pearls above a wave-and-rock border (lishui). The silk gauze ground indicates a summer garment. An extraordinary textile of museum importance.", price: 125000, category: "Rugs & Textiles", period: "19th Century", maker: "Imperial Workshop", material: "Silk", origin: "Chinese", style: "Qing", productType: "Court Robe", dimensions: "56\"L x 88\"W wingspan" },
+  { name: "Caucasian Kazak Runner", shortDescription: "Bold geometric runner in primary colors", description: "A striking Caucasian Kazak runner with three linked medallions in vivid primary colors of red, blue, green, and ivory on a deep indigo ground. The bold geometric designs and vibrant naturally-dyed colors are characteristic of the best Caucasian tribal weaving. The wool has a lustrous quality with natural sheen.", price: 18000, category: "Rugs & Textiles", period: "19th Century", maker: "Kazak Village Weaver", material: "Wool", origin: "Caucasian", style: "Tribal", productType: "Runner", dimensions: "10' x 3'6\"" },
+  { name: "Gobelins Tapestry Panel After Boucher", shortDescription: "Figural tapestry depicting pastoral romance", description: "A fine Gobelins tapestry panel woven after a design by François Boucher, depicting an Arcadian pastoral scene with a shepherd and shepherdess in a lush landscape. The delicate palette of pastel blues, pinks, and greens is woven with extraordinary finesse. Bearing the Gobelins manufactory mark. An exceptional example of 18th-century French tapestry.", price: 95000, category: "Rugs & Textiles", period: "18th Century", maker: "Gobelins Manufactory", material: "Wool & Silk", origin: "French", style: "Rococo", productType: "Tapestry", dimensions: "8' x 6'" },
+  { name: "Antique Tabriz Pictorial Rug", shortDescription: "Finely woven pictorial rug depicting polo players", description: "A finely woven antique Tabriz pictorial rug depicting a polo match with mounted riders in traditional costume, set within a garden landscape with flowering borders. The exceptional knot density allows for remarkably detailed figural representation. Pictorial rugs of this quality from Tabriz workshops are increasingly rare.", price: 55000, category: "Rugs & Textiles", period: "19th Century", maker: "Tabriz Workshop", material: "Wool & Silk", origin: "Persian", style: "Traditional", productType: "Pictorial Rug", dimensions: "7' x 5'" },
+  { name: "Navajo Chief's Blanket, Third Phase", shortDescription: "Classic Third Phase chief's blanket with diamond motifs", description: "A fine antique Navajo Third Phase chief's blanket featuring the classic nine-diamond design in rich indigo blue, red from natural dyes, and natural ivory wool. Third Phase chief's blankets are among the most recognized and valued of all Native American textiles. The naturally dyed wool retains excellent color saturation.", price: 85000, category: "Rugs & Textiles", period: "19th Century", maker: "Navajo Weaver", material: "Wool", origin: "American", style: "Native American", productType: "Blanket", dimensions: "5' x 6'6\"" },
+  { name: "Sultanabad Mahal Carpet", shortDescription: "Room-size Sultanabad with allover floral design", description: "A handsome antique Sultanabad Mahal carpet with an allover design of large-scale palmettes and vine scrolls in soft rust, blue, and ivory on a camel ground. The spacious scale of the design and soft palette are characteristic of Sultanabad carpets, which were specifically woven for the Western market. An excellent decorative carpet.", price: 28000, category: "Rugs & Textiles", period: "19th Century", maker: "Sultanabad Workshop", material: "Wool", origin: "Persian", style: "Traditional", productType: "Carpet", dimensions: "14' x 10'" },
+  { name: "Coptic Textile Fragment", shortDescription: "Ancient Egyptian tapestry-woven textile roundel", description: "A rare Coptic textile fragment featuring a tapestry-woven roundel depicting a mounted figure surrounded by scrolling vine decoration in polychrome wool on a linen ground. Dating from the 4th-6th century AD, Coptic textiles are among the oldest surviving examples of decorative weaving and are of great art historical importance.", price: 15000, category: "Rugs & Textiles", period: "5th Century", maker: "Egyptian Workshop", material: "Wool & Linen", origin: "Egyptian", style: "Coptic", productType: "Textile Fragment", dimensions: "18\" x 18\"" },
+];
+
+const allTemplates: Record<string, ProductTemplate[]> = {
+  "Clocks": clockProducts,
+  "Furniture": furnitureProducts,
+  "Jewelry": jewelryProducts,
+  "Silver": silverProducts,
+  "Glass": glassProducts,
+  "Decorative Arts": decorativeArtsProducts,
+  "Porcelain & Ceramics": porcelainProducts,
+  "Lighting": lightingProducts,
+  "Rugs & Textiles": rugsProducts,
+};
 
 function slugify(name: string): string {
   return name.toLowerCase()
@@ -184,6 +292,55 @@ function slugify(name: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 }
+
+function seededRandom(seed: number): () => number {
+  let s = seed;
+  return () => {
+    s = (s * 1664525 + 1013904223) & 0x7fffffff;
+    return s / 0x7fffffff;
+  };
+}
+
+const priceModifiers = [0.72, 0.78, 0.82, 0.85, 0.88, 0.92, 0.95, 0.98, 1.0, 1.02, 1.05, 1.08, 1.12, 1.15, 1.18, 1.22, 1.28, 1.35];
+
+const nameVariations: Record<string, string[]> = {
+  "Clocks": [
+    "Antique {origin} {style} {productType}",
+    "Rare {period} {productType} by {maker}",
+    "{origin} {material} {productType}, Circa {periodShort}",
+    "Exceptional {style} {material} {productType}",
+    "Fine {period} {origin} {productType}",
+    "{maker} {material} {productType}",
+    "Important {origin} {style} {productType}",
+    "Magnificent {period} {productType} in {material}",
+  ],
+  "Furniture": [
+    "Antique {origin} {style} {productType}",
+    "{period} {origin} {material} {productType}",
+    "Fine {style} {productType} in {material}",
+    "Rare {origin} {period} {productType}",
+    "{maker} {material} {productType}",
+    "Exceptional {style} {material} {productType}",
+    "Important {period} {productType} by {maker}",
+    "Magnificent {origin} {productType} in {material}",
+  ],
+  "default": [
+    "Antique {origin} {style} {productType}",
+    "Fine {period} {origin} {productType}",
+    "Rare {style} {productType} by {maker}",
+    "Exceptional {period} {material} {productType}",
+    "{origin} {style} {productType} in {material}",
+    "Important {maker} {productType}",
+    "Magnificent {period} {origin} {productType}",
+    "{period} {material} {productType} by {maker}",
+  ],
+};
+
+const descPrefixes = [
+  "A remarkable", "An outstanding", "A distinguished", "A splendid", "An impressive",
+  "A superb", "A noteworthy", "An elegant", "A handsome", "A rare",
+  "A magnificent", "An exceptional", "A fine", "An important", "A beautiful",
+];
 
 export function generateProducts(count: number, startingId: number = 31): Array<{
   name: string;
@@ -205,47 +362,101 @@ export function generateProducts(count: number, startingId: number = 31): Array<
   itemNumber: string;
 }> {
   const generated: Array<any> = [];
+  const usedNames = new Set<string>();
   const usedSlugs = new Set<string>();
+  const rng = seededRandom(42);
 
-  for (let i = 0; i < count; i++) {
-    const template = realAntiqueProducts[i % realAntiqueProducts.length];
-    const variantNum = Math.floor(i / realAntiqueProducts.length) + 1;
+  const categories = Object.keys(allTemplates);
+  const productsPerCategory = Math.floor(count / categories.length);
+  const remainder = count % categories.length;
 
-    let name = template.name;
-    let slug = slugify(name);
+  let globalIndex = 0;
 
-    if (variantNum > 1) {
-      slug = `${slug}-${variantNum}`;
+  for (let catIdx = 0; catIdx < categories.length; catIdx++) {
+    const category = categories[catIdx];
+    const templates = allTemplates[category];
+    const images = categoryImages[category] || [];
+    const patterns = nameVariations[category] || nameVariations["default"];
+    const catCount = productsPerCategory + (catIdx < remainder ? 1 : 0);
+
+    for (let i = 0; i < catCount; i++) {
+      const templateIdx = i % templates.length;
+      const template = templates[templateIdx];
+      const imageIdx = i % images.length;
+      const round = Math.floor(i / templates.length);
+
+      let name: string;
+      if (round === 0) {
+        name = template.name;
+      } else {
+        const patternIdx = (round - 1 + i) % patterns.length;
+        const periodShort = template.period.replace(/th Century/, "00s").replace(/st Century/, "00s").replace(/nd Century/, "00s").replace(/rd Century/, "00s");
+        name = patterns[patternIdx]
+          .replace("{origin}", template.origin)
+          .replace("{style}", template.style)
+          .replace("{productType}", template.productType)
+          .replace("{maker}", template.maker)
+          .replace("{period}", template.period)
+          .replace("{material}", template.material)
+          .replace("{periodShort}", periodShort);
+
+        let suffix = 0;
+        let candidateName = name;
+        while (usedNames.has(candidateName)) {
+          suffix++;
+          candidateName = `${name} No. ${suffix + round}`;
+        }
+        name = candidateName;
+      }
+
+      if (usedNames.has(name)) {
+        let suffix = 2;
+        while (usedNames.has(`${name} No. ${suffix}`)) suffix++;
+        name = `${name} No. ${suffix}`;
+      }
+
+      usedNames.add(name);
+
+      let slug = slugify(name);
+      let slugAttempt = 0;
+      while (usedSlugs.has(slug)) {
+        slugAttempt++;
+        slug = `${slugify(name)}-${slugAttempt}`;
+      }
+      usedSlugs.add(slug);
+
+      const priceMod = priceModifiers[(globalIndex + round * 3) % priceModifiers.length];
+      const price = Math.round(template.price * priceMod / 100) * 100;
+
+      const prefix = descPrefixes[(globalIndex + round) % descPrefixes.length];
+      const description = round === 0
+        ? template.description
+        : template.description.replace(/^A[n]?\s+(remarkable|outstanding|distinguished|splendid|impressive|superb|noteworthy|elegant|handsome|rare|magnificent|exceptional|fine|important|beautiful|extraordinary|stunning|charming|striking|dramatic|monumental|spectactular|breathtaking|enchanting|opulent|sumptuous|powerful)/i, prefix);
+
+      const itemNum = `LGA-${(startingId + globalIndex).toString().padStart(4, '0')}`;
+
+      generated.push({
+        name,
+        slug,
+        description: description.length > 0 ? description : template.description,
+        shortDescription: template.shortDescription,
+        price,
+        images: [images[imageIdx]],
+        category: template.category,
+        period: template.period,
+        maker: template.maker,
+        material: template.material,
+        origin: template.origin,
+        style: template.style,
+        productType: template.productType,
+        dimensions: template.dimensions,
+        featured: false,
+        inStock: true,
+        itemNumber: itemNum,
+      });
+
+      globalIndex++;
     }
-
-    let attempt = 0;
-    while (usedSlugs.has(slug)) {
-      attempt++;
-      slug = `${slugify(name)}-v${variantNum}-${attempt}`;
-    }
-    usedSlugs.add(slug);
-
-    const itemNum = `LGA-${(startingId + i).toString().padStart(4, '0')}`;
-
-    generated.push({
-      name,
-      slug,
-      description: template.description,
-      shortDescription: template.shortDescription,
-      price: template.price,
-      images: [template.image],
-      category: template.category,
-      period: template.period,
-      maker: template.maker,
-      material: template.material,
-      origin: template.origin,
-      style: template.style,
-      productType: template.productType,
-      dimensions: template.dimensions,
-      featured: false,
-      inStock: true,
-      itemNumber: itemNum,
-    });
   }
 
   return generated;
