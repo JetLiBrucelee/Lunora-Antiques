@@ -1,9 +1,11 @@
 import OpenAI from "openai";
 
-const openai = new OpenAI({
-  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
-  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
-});
+function getOpenAIClient(): OpenAI {
+  if (!process.env.OPENAI_API_KEY) {
+    throw new Error("OPENAI_API_KEY is not set. Please add your OpenAI API key to the Secrets.");
+  }
+  return new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+}
 
 export interface AIProductAnalysis {
   name: string;
@@ -51,6 +53,7 @@ export async function analyzeProductImage(image: string): Promise<AIProductAnaly
     throw new Error("Cannot analyze local image paths. Please upload a new image or use a product with an external URL.");
   }
 
+  const openai = getOpenAIClient();
   const response = await openai.chat.completions.create({
     model: "gpt-4o",
     messages: [
